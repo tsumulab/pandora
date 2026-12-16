@@ -277,7 +277,9 @@ its maximum.
   paper's machine and inside Docker, Stampede's build script turns that module off
   (`-DUSE_HWTOPO=0`, with a warning while building) and Galois uses `HWTopoNone.cpp`
   instead, which upstream does not bind at all; our patched `HWTopoNone.cpp`
-  (`ae/stampede/galois-{stm,htm}.diff`) binds thread i to CPU i+1, modulo the number of CPUs.
+  (`ae/stampede/galois-{stm,htm}.diff`) binds thread i to CPU (i+1) mod P, where P is the
+  number of CPUs: with as many threads as CPUs, the last thread goes to CPU 0, and with fewer,
+  CPU 0 is left free.
   The paper's Stampede runs used this binding, and Docker and host runs on a machine without
   `/dev/cpuset` behave alike. The HTM build assumes 40 CPUs, the paper's machine
   (`GALOIS_USE_INTEL` in `HWTopoNone.cpp`); on a machine with fewer, binding a thread to a
