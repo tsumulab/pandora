@@ -349,6 +349,45 @@ its maximum.
 
 ---
 
+### Known issues
+
+- **Stampede/yada: abort storms and running out of memory.** Under Galois+TinySTM, a thread
+  that meets a conflict aborts at once and Galois retries the same element without waiting.
+  With Stampede's threads bound to CPUs (above), the threads can fall into step and keep
+  aborting one another: a run then has 10^7 to 10^9 aborts instead of the usual 10^5 to
+  10^6. Each abort also leaks memory, because Galois unwinds an aborted iteration with
+  `longjmp` and the destructors of yada's per-iteration lists and queues do not run. In a
+  storm the process grows by several GiB per second until it times out or the OOM killer
+  stops it; we have seen this at 16 and 32 threads on one- and two-socket machines,
+  including the paper's. A storm depends on timing, so running the same command again
+  usually succeeds (`ae/run.sh` repeats only the failed runs; `-t` sets the time limit per
+  run). Removing the binding, or adding a random wait before Galois's retry, avoids the
+  storms, but either changes the baseline the paper measured, so neither is applied.
+- **TinySTM: rare crash from reused memory.** PANDORA and STAMP build TinySTM without its
+  epoch-based memory reclamation (`EPOCH_GC`), as upstream does by default, so a block that a
+  transaction frees (`TM_FREE`) returns to the allocator as soon as that transaction
+  commits. A transaction that this commit has already doomed, but that has not yet noticed,
+  can still read the block outside the TM (`list.c` calls `listPtr->compare` directly); if
+  the block has meanwhile been reused, it jumps to a garbage address and crashes. We have
+  seen this on vacation_high with switching off: in about 8% of runs with 128 fibers on 16
+  CPUs, and on a two-socket machine at 32 cores; on the paper's machine with the paper's
+  settings it did not occur in about 550 runs. STAMP's TinySTM has the same setting.
+  `ae/build_all.sh --epoch-gc` builds both suites' TinySTM with `EPOCH_GC`, which defers
+  each free until no running transaction can still see the block; the paper's numbers were
+  not measured with it, and its effect on them has not been measured. SwissTM reclaims memory
+  by epochs, and PANDORA's TL2 and NOrec backends do not free transactionally, so they are not
+  affected.
+- **Machines with more than one socket.** The paper's machine has a single socket. On a
+  machine with two 16-core sockets, an evaluator found NOrec on kmeans peaking at 8 cores
+  rather than 16, did not see NOrec fall behind STAMP on genome, and saw the coarse-grained
+  lock on kmeans_low fall behind TinySTM beyond 24 cores; runs confined to one socket
+  reproduced the paper's NOrec curve on kmeans. To compare with the paper, keep the runs on
+  one socket, e.g. `numactl --cpunodebind=0 --membind=0 ae/run.sh ...`, and note that
+  Stampede binds its threads to CPUs itself (above) and so does not stay inside such a limit.
+- **Labyrinth on TL2** occasionally fails its own check with the small input (above).
+
+---
+
 ## Repository layout
 
 ```
