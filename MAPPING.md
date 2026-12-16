@@ -11,8 +11,9 @@ figure or table, and where the paper's own numbers are.
 | CPU | Intel Xeon Platinum 8380 (Ice Lake), 1 socket, 40 cores, 2.30 GHz; HT off, Turbo off | your machine |
 | Memory / caches | 64 GB; L1D 1.9 MiB / L2 50 MiB / L3 60 MiB | -- |
 | OS / compiler | Ubuntu 20.04, gcc/g++ 9.4.0, `-O2` | `docker/Dockerfile` (same) |
-| Allocator | TCMalloc: gperftools 2.13 with eightfold transfer batches (Table 2, note c) | same (`allocator/`, `common/env.mk`) |
+| Allocator | TCMalloc: gperftools 2.13 with eightfold transfer batches (Table 2, note a) | same (`allocator/`, `common/env.mk`) |
 | Threads | PANDORA TM: 4 fibers/core (libfibre); PANDORA locks: 1 fiber/core; STAMP and Stampede: 1 pthread/core | same (`ae/common.sh`: `series_tpc`) |
+| Thread binding | none for PANDORA and STAMP; per core for Stampede (Table 2) | same (README, "Stampede's thread binding") |
 | Repetitions | mean of 5 runs; cores 1, 2, 4, 8, 12, ..., 40 | default 3 runs at 1, N/2, N; `REPS`, `CORES` to change |
 | Speedup | over sequential STAMP on the same input | same (`ae/collect.py`) |
 

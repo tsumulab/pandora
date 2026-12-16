@@ -269,8 +269,9 @@ its maximum.
 - **Machine setup.** For performance runs, disable Hyper-Threading and Turbo Boost if
   possible and leave the machine otherwise idle. PANDORA runs on libfibre (user-level
   threads): `<cores>` OS workers, each multiplexing 4 fibers (TM) or 1 fiber (locks). STAMP
-  and Stampede use one pthread per core (Table 2). As for the paper's measurements, no
-  thread-to-core binding is applied (`ENABLE_BIND` stays off in `common/env.mk`).
+  and Stampede use one pthread per core (Table 2). PANDORA and STAMP bind no thread to a core,
+  as in the paper's measurements (`ENABLE_BIND` stays off in `common/env.mk`); Stampede binds
+  its threads itself (next item).
 - **Stampede's thread binding.** Unlike PANDORA and STAMP, Stampede binds its threads to
   CPUs, as in the paper's runs. Where `/dev/cpuset` exists, Galois maps threads with its
   hardware-topology module (`HWTopoLinux.cpp`), which binds them. Where it does not, as on the
