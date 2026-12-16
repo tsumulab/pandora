@@ -1,6 +1,8 @@
-diff -ruN -X /tmp/exc master/stamp/lib/avltree.c pandora-supplement/lib/avltree.c
---- master/stamp/lib/avltree.c	2014-11-29 12:36:52.000000000 +0900
-+++ pandora-supplement/lib/avltree.c	2025-03-28 17:23:40.000000000 +0900
+# lib: STAMP 0.9.10 (github.com/kozyraki/stamp, commit 9222e27) -> PANDORA.
+# Build files (Makefile*, *.mk) and input files are excluded; see diffs/README.md.
+diff -ruN -X exclude stamp-0.9.10/lib/avltree.c pandora/lib/avltree.c
+--- stamp-0.9.10/lib/avltree.c
++++ pandora/lib/avltree.c
 @@ -234,7 +234,7 @@
  jsw_avltree_t *jsw_avlnew ( cmp_f cmp )
  #endif
@@ -19,9 +21,9 @@ diff -ruN -X /tmp/exc master/stamp/lib/avltree.c pandora-supplement/lib/avltree.
  
    if ( rt == NULL )
      return NULL;
-diff -ruN -X /tmp/exc master/stamp/lib/bitmap.c pandora-supplement/lib/bitmap.c
---- master/stamp/lib/bitmap.c	2014-11-29 12:36:52.000000000 +0900
-+++ pandora-supplement/lib/bitmap.c	2024-11-22 04:29:39.000000000 +0900
+diff -ruN -X exclude stamp-0.9.10/lib/bitmap.c pandora/lib/bitmap.c
+--- stamp-0.9.10/lib/bitmap.c
++++ pandora/lib/bitmap.c
 @@ -92,7 +92,7 @@
  {
      bitmap_t* bitmapPtr;
@@ -60,9 +62,9 @@ diff -ruN -X /tmp/exc master/stamp/lib/bitmap.c pandora-supplement/lib/bitmap.c
  }
  
  
-diff -ruN -X /tmp/exc master/stamp/lib/hashtable.c pandora-supplement/lib/hashtable.c
---- master/stamp/lib/hashtable.c	2014-11-29 12:36:52.000000000 +0900
-+++ pandora-supplement/lib/hashtable.c	2024-11-22 04:29:39.000000000 +0900
+diff -ruN -X exclude stamp-0.9.10/lib/hashtable.c pandora/lib/hashtable.c
+--- stamp-0.9.10/lib/hashtable.c
++++ pandora/lib/hashtable.c
 @@ -87,6 +87,7 @@
  #include "list.h"
  #include "pair.h"
@@ -594,9 +596,9 @@ diff -ruN -X /tmp/exc master/stamp/lib/hashtable.c pandora-supplement/lib/hashta
  
  /* =============================================================================
   * TEST_HASHTABLE
-diff -ruN -X /tmp/exc master/stamp/lib/hashtable.h pandora-supplement/lib/hashtable.h
---- master/stamp/lib/hashtable.h	2014-11-29 12:36:52.000000000 +0900
-+++ pandora-supplement/lib/hashtable.h	2024-11-22 04:29:39.000000000 +0900
+diff -ruN -X exclude stamp-0.9.10/lib/hashtable.h pandora/lib/hashtable.h
+--- stamp-0.9.10/lib/hashtable.h
++++ pandora/lib/hashtable.h
 @@ -101,6 +101,21 @@
      HASHTABLE_DEFAULT_GROWTH_FACTOR = 3
  };
@@ -645,9 +647,9 @@ diff -ruN -X /tmp/exc master/stamp/lib/hashtable.h pandora-supplement/lib/hashta
  
  
  #ifdef __cplusplus
-diff -ruN -X /tmp/exc master/stamp/lib/heap.c pandora-supplement/lib/heap.c
---- master/stamp/lib/heap.c	2014-11-29 12:36:52.000000000 +0900
-+++ pandora-supplement/lib/heap.c	2024-11-22 04:29:39.000000000 +0900
+diff -ruN -X exclude stamp-0.9.10/lib/heap.c pandora/lib/heap.c
+--- stamp-0.9.10/lib/heap.c
++++ pandora/lib/heap.c
 @@ -111,10 +111,10 @@
  {
      heap_t* heapPtr;
@@ -690,9 +692,9 @@ diff -ruN -X /tmp/exc master/stamp/lib/heap.c pandora-supplement/lib/heap.c
          heapPtr->elements = newElements;
      }
  
-diff -ruN -X /tmp/exc master/stamp/lib/list.c pandora-supplement/lib/list.c
---- master/stamp/lib/list.c	2014-11-29 12:36:52.000000000 +0900
-+++ pandora-supplement/lib/list.c	2026-07-27 11:26:38.000000000 +0900
+diff -ruN -X exclude stamp-0.9.10/lib/list.c pandora/lib/list.c
+--- stamp-0.9.10/lib/list.c
++++ pandora/lib/list.c
 @@ -105,7 +105,18 @@
      return ((long)a - (long)b);
  }
@@ -1086,9 +1088,9 @@ diff -ruN -X /tmp/exc master/stamp/lib/list.c pandora-supplement/lib/list.c
  
  /* =============================================================================
   * TEST_LIST
-diff -ruN -X /tmp/exc master/stamp/lib/list.h pandora-supplement/lib/list.h
---- master/stamp/lib/list.h	2014-11-29 12:36:52.000000000 +0900
-+++ pandora-supplement/lib/list.h	2025-04-20 13:01:17.000000000 +0900
+diff -ruN -X exclude stamp-0.9.10/lib/list.h pandora/lib/list.h
+--- stamp-0.9.10/lib/list.h
++++ pandora/lib/list.h
 @@ -90,11 +90,20 @@
  
  typedef list_node_t* list_iter_t;
@@ -1120,9 +1122,9 @@ diff -ruN -X /tmp/exc master/stamp/lib/list.h pandora-supplement/lib/list.h
  /* =============================================================================
   * Plist_clear
   * -- Removes all elements
-diff -ruN -X /tmp/exc master/stamp/lib/map.h pandora-supplement/lib/map.h
---- master/stamp/lib/map.h	2014-11-29 12:36:52.000000000 +0900
-+++ pandora-supplement/lib/map.h	2026-07-13 17:50:11.000000000 +0900
+diff -ruN -X exclude stamp-0.9.10/lib/map.h pandora/lib/map.h
+--- stamp-0.9.10/lib/map.h
++++ pandora/lib/map.h
 @@ -81,16 +81,31 @@
  
  #if defined(MAP_USE_HASHTABLE)
@@ -1171,9 +1173,9 @@ diff -ruN -X /tmp/exc master/stamp/lib/map.h pandora-supplement/lib/map.h
  #  define TMMAP_CONTAINS(map, key)    TMRBTREE_CONTAINS(map, (void*)(key))
  #  define TMMAP_FIND(map, key)        TMRBTREE_GET(map, (void*)(key))
  #  define TMMAP_INSERT(map, key, data) \
-diff -ruN -X /tmp/exc master/stamp/lib/memory.c pandora-supplement/lib/memory.c
---- master/stamp/lib/memory.c	2014-11-29 12:36:52.000000000 +0900
-+++ pandora-supplement/lib/memory.c	2024-11-27 13:42:41.000000000 +0900
+diff -ruN -X exclude stamp-0.9.10/lib/memory.c pandora/lib/memory.c
+--- stamp-0.9.10/lib/memory.c
++++ pandora/lib/memory.c
 @@ -73,6 +73,7 @@
  #include <assert.h>
  #include <stdlib.h>
@@ -1310,9 +1312,9 @@ diff -ruN -X /tmp/exc master/stamp/lib/memory.c pandora-supplement/lib/memory.c
      }
  
      return getMemoryFromBlock(blockPtr, numByte);
-diff -ruN -X /tmp/exc master/stamp/lib/pair.c pandora-supplement/lib/pair.c
---- master/stamp/lib/pair.c	2014-11-29 12:36:52.000000000 +0900
-+++ pandora-supplement/lib/pair.c	2025-04-25 08:54:29.000000000 +0900
+diff -ruN -X exclude stamp-0.9.10/lib/pair.c pandora/lib/pair.c
+--- stamp-0.9.10/lib/pair.c
++++ pandora/lib/pair.c
 @@ -79,12 +79,13 @@
   * -- Returns NULL if failure
   * =============================================================================
@@ -1375,9 +1377,9 @@ diff -ruN -X /tmp/exc master/stamp/lib/pair.c pandora-supplement/lib/pair.c
  }
  
  
-diff -ruN -X /tmp/exc master/stamp/lib/pair.h pandora-supplement/lib/pair.h
---- master/stamp/lib/pair.h	2014-11-29 12:36:52.000000000 +0900
-+++ pandora-supplement/lib/pair.h	2026-07-13 17:50:05.000000000 +0900
+diff -ruN -X exclude stamp-0.9.10/lib/pair.h pandora/lib/pair.h
+--- stamp-0.9.10/lib/pair.h
++++ pandora/lib/pair.h
 @@ -84,23 +84,39 @@
      void* secondPtr;
  } pair_t;
@@ -1419,9 +1421,9 @@ diff -ruN -X /tmp/exc master/stamp/lib/pair.h pandora-supplement/lib/pair.h
  
  
  /* =============================================================================
-diff -ruN -X /tmp/exc master/stamp/lib/queue.c pandora-supplement/lib/queue.c
---- master/stamp/lib/queue.c	2014-11-29 12:36:52.000000000 +0900
-+++ pandora-supplement/lib/queue.c	2024-11-22 04:29:39.000000000 +0900
+diff -ruN -X exclude stamp-0.9.10/lib/queue.c pandora/lib/queue.c
+--- stamp-0.9.10/lib/queue.c
++++ pandora/lib/queue.c
 @@ -97,13 +97,13 @@
  queue_t*
  queue_alloc (long initCapacity)
@@ -1486,9 +1488,9 @@ diff -ruN -X /tmp/exc master/stamp/lib/queue.c pandora-supplement/lib/queue.c
          queuePtr->elements = newElements;
          queuePtr->pop      = newCapacity - 1;
          queuePtr->capacity = newCapacity;
-diff -ruN -X /tmp/exc master/stamp/lib/random.c pandora-supplement/lib/random.c
---- master/stamp/lib/random.c	2014-11-29 12:36:52.000000000 +0900
-+++ pandora-supplement/lib/random.c	2024-11-22 04:29:39.000000000 +0900
+diff -ruN -X exclude stamp-0.9.10/lib/random.c pandora/lib/random.c
+--- stamp-0.9.10/lib/random.c
++++ pandora/lib/random.c
 @@ -83,7 +83,7 @@
  random_t*
  random_alloc (void)
@@ -1507,9 +1509,9 @@ diff -ruN -X /tmp/exc master/stamp/lib/random.c pandora-supplement/lib/random.c
  }
  
  
-diff -ruN -X /tmp/exc master/stamp/lib/rbtree.c pandora-supplement/lib/rbtree.c
---- master/stamp/lib/rbtree.c	2014-11-29 12:36:52.000000000 +0900
-+++ pandora-supplement/lib/rbtree.c	2024-11-22 04:29:39.000000000 +0900
+diff -ruN -X exclude stamp-0.9.10/lib/rbtree.c pandora/lib/rbtree.c
+--- stamp-0.9.10/lib/rbtree.c
++++ pandora/lib/rbtree.c
 @@ -1272,7 +1272,7 @@
  rbtree_t*
  rbtree_alloc (long (*compare)(const void*, const void*))
@@ -1548,9 +1550,9 @@ diff -ruN -X /tmp/exc master/stamp/lib/rbtree.c pandora-supplement/lib/rbtree.c
      return n;
  }
  
-diff -ruN -X /tmp/exc master/stamp/lib/rbtree.h pandora-supplement/lib/rbtree.h
---- master/stamp/lib/rbtree.h	2014-11-29 12:36:52.000000000 +0900
-+++ pandora-supplement/lib/rbtree.h	2024-11-22 04:29:39.000000000 +0900
+diff -ruN -X exclude stamp-0.9.10/lib/rbtree.h pandora/lib/rbtree.h
+--- stamp-0.9.10/lib/rbtree.h
++++ pandora/lib/rbtree.h
 @@ -225,7 +225,7 @@
  TMrbtree_contains (TM_ARGDECL  rbtree_t* r, void* key);
  
@@ -1560,9 +1562,9 @@ diff -ruN -X /tmp/exc master/stamp/lib/rbtree.h pandora-supplement/lib/rbtree.h
  #define TMRBTREE_FREE(r)          TMrbtree_free(TM_ARG  r)
  #define TMRBTREE_INSERT(r, k, v)  TMrbtree_insert(TM_ARG  r, (void*)(k), (void*)(v))
  #define TMRBTREE_DELETE(r, k)     TMrbtree_delete(TM_ARG  r, (void*)(k))
-diff -ruN -X /tmp/exc master/stamp/lib/thread.c pandora-supplement/lib/thread.c
---- master/stamp/lib/thread.c	2014-11-29 12:36:52.000000000 +0900
-+++ pandora-supplement/lib/thread.c	2026-07-28 11:55:53.981722000 +0900
+diff -ruN -X exclude stamp-0.9.10/lib/thread.c pandora/lib/thread.c
+--- stamp-0.9.10/lib/thread.c
++++ pandora/lib/thread.c
 @@ -68,13 +68,20 @@
   * =============================================================================
   */
@@ -1949,9 +1951,9 @@ diff -ruN -X /tmp/exc master/stamp/lib/thread.c pandora-supplement/lib/thread.c
  #endif /* !SIMULATOR */
      THREAD_BARRIER(global_barrierPtr, threadId);
  }
-diff -ruN -X /tmp/exc master/stamp/lib/thread.h pandora-supplement/lib/thread.h
---- master/stamp/lib/thread.h	2014-11-29 12:36:52.000000000 +0900
-+++ pandora-supplement/lib/thread.h	2026-07-28 11:56:20.838603000 +0900
+diff -ruN -X exclude stamp-0.9.10/lib/thread.h pandora/lib/thread.h
+--- stamp-0.9.10/lib/thread.h
++++ pandora/lib/thread.h
 @@ -84,7 +84,7 @@
  extern "C" {
  #endif
@@ -2168,9 +2170,9 @@ diff -ruN -X /tmp/exc master/stamp/lib/thread.h pandora-supplement/lib/thread.h
  /* =============================================================================
   * thread_barrier_wait
   * -- Call after thread_start() to synchronize threads inside parallel region
-diff -ruN -X /tmp/exc master/stamp/lib/tm.h pandora-supplement/lib/tm.h
---- master/stamp/lib/tm.h	2014-11-29 12:36:52.000000000 +0900
-+++ pandora-supplement/lib/tm.h	1970-01-01 09:00:00.000000000 +0900
+diff -ruN -X exclude stamp-0.9.10/lib/tm.h pandora/lib/tm.h
+--- stamp-0.9.10/lib/tm.h
++++ pandora/lib/tm.h
 @@ -1,573 +0,0 @@
 -/* =============================================================================
 - *
@@ -2745,9 +2747,9 @@ diff -ruN -X /tmp/exc master/stamp/lib/tm.h pandora-supplement/lib/tm.h
 - *
 - * =============================================================================
 - */
-diff -ruN -X /tmp/exc master/stamp/lib/tm_wlpdstm.h pandora-supplement/lib/tm_wlpdstm.h
---- master/stamp/lib/tm_wlpdstm.h	1970-01-01 09:00:00.000000000 +0900
-+++ pandora-supplement/lib/tm_wlpdstm.h	2024-11-22 07:21:32.000000000 +0900
+diff -ruN -X exclude stamp-0.9.10/lib/tm_wlpdstm.h pandora/lib/tm_wlpdstm.h
+--- stamp-0.9.10/lib/tm_wlpdstm.h
++++ pandora/lib/tm_wlpdstm.h
 @@ -0,0 +1,90 @@
 +#ifndef TM_H
 +#define TM_H 1
@@ -2839,9 +2841,9 @@ diff -ruN -X /tmp/exc master/stamp/lib/tm_wlpdstm.h pandora-supplement/lib/tm_wl
 +
 +#endif /* TM_H */
 +
-diff -ruN -X /tmp/exc master/stamp/lib/vector.c pandora-supplement/lib/vector.c
---- master/stamp/lib/vector.c	2014-11-29 12:36:52.000000000 +0900
-+++ pandora-supplement/lib/vector.c	2025-04-07 10:59:50.000000000 +0900
+diff -ruN -X exclude stamp-0.9.10/lib/vector.c pandora/lib/vector.c
+--- stamp-0.9.10/lib/vector.c
++++ pandora/lib/vector.c
 @@ -83,17 +83,18 @@
   * =============================================================================
   */
@@ -3142,9 +3144,9 @@ diff -ruN -X /tmp/exc master/stamp/lib/vector.c pandora-supplement/lib/vector.c
          dstVectorPtr->elements = elements;
          dstVectorPtr->capacity = srcCapacity;
      }
-diff -ruN -X /tmp/exc master/stamp/lib/vector.h pandora-supplement/lib/vector.h
---- master/stamp/lib/vector.h	2014-11-29 12:36:52.000000000 +0900
-+++ pandora-supplement/lib/vector.h	2025-04-02 13:38:15.000000000 +0900
+diff -ruN -X exclude stamp-0.9.10/lib/vector.h pandora/lib/vector.h
+--- stamp-0.9.10/lib/vector.h
++++ pandora/lib/vector.h
 @@ -108,6 +108,15 @@
  
  

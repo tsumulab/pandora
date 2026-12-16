@@ -1,6 +1,8 @@
-diff -ruN -X /tmp/exc master/stamp/genome/gene.c pandora-supplement/genome/gene.c
---- master/stamp/genome/gene.c	2026-10-29 16:21:09.424074063 +0900
-+++ pandora-supplement/genome/gene.c	2026-10-29 16:21:09.426024555 +0900
+# genome: STAMP 0.9.10 (github.com/kozyraki/stamp, commit 9222e27) -> PANDORA.
+# Build files (Makefile*, *.mk) and input files are excluded; see diffs/README.md.
+diff -ruN -X exclude stamp-0.9.10/genome/gene.c pandora/genome/gene.c
+--- stamp-0.9.10/genome/gene.c
++++ pandora/genome/gene.c
 @@ -91,12 +91,12 @@
  
      assert(length > 1);
@@ -27,9 +29,9 @@ diff -ruN -X /tmp/exc master/stamp/genome/gene.c pandora-supplement/genome/gene.
  }
  
  
-diff -ruN -X /tmp/exc master/stamp/genome/genome.c pandora-supplement/genome/genome.c
---- master/stamp/genome/genome.c	2026-10-29 16:21:09.424105270 +0900
-+++ pandora-supplement/genome/genome.c	2026-10-29 16:21:09.426049432 +0900
+diff -ruN -X exclude stamp-0.9.10/genome/genome.c pandora/genome/genome.c
+--- stamp-0.9.10/genome/genome.c
++++ pandora/genome/genome.c
 @@ -100,6 +100,11 @@
  
  long global_params[256]; /* 256 = ascii limit */
@@ -114,9 +116,9 @@ diff -ruN -X /tmp/exc master/stamp/genome/genome.c pandora-supplement/genome/gen
      TM_SHUTDOWN();
      P_MEMORY_SHUTDOWN();
  
-diff -ruN -X /tmp/exc master/stamp/genome/segments.c pandora-supplement/genome/segments.c
---- master/stamp/genome/segments.c	2026-10-29 16:21:09.424182116 +0900
-+++ pandora-supplement/genome/segments.c	2026-10-29 16:21:09.426096896 +0900
+diff -ruN -X exclude stamp-0.9.10/genome/segments.c pandora/genome/segments.c
+--- stamp-0.9.10/genome/segments.c
++++ pandora/genome/segments.c
 @@ -95,18 +95,18 @@
      long i;
      char* string;
@@ -180,9 +182,9 @@ diff -ruN -X /tmp/exc master/stamp/genome/segments.c pandora-supplement/genome/s
  }
  
  
-diff -ruN -X /tmp/exc master/stamp/genome/sequencer.c pandora-supplement/genome/sequencer.c
---- master/stamp/genome/sequencer.c	2026-10-29 16:21:09.424213024 +0900
-+++ pandora-supplement/genome/sequencer.c	2026-10-29 16:21:09.425965130 +0900
+diff -ruN -X exclude stamp-0.9.10/genome/sequencer.c pandora/genome/sequencer.c
+--- stamp-0.9.10/genome/sequencer.c
++++ pandora/genome/sequencer.c
 @@ -108,8 +108,15 @@
      struct constructEntry* endPtr;
      long overlap;
@@ -989,9 +991,9 @@ diff -ruN -X /tmp/exc master/stamp/genome/sequencer.c pandora-supplement/genome/
  }
  
  
-diff -ruN -X /tmp/exc master/stamp/genome/sequencer.h pandora-supplement/genome/sequencer.h
---- master/stamp/genome/sequencer.h	2026-10-29 16:21:09.424239864 +0900
-+++ pandora-supplement/genome/sequencer.h	2026-10-29 16:21:09.426129614 +0900
+diff -ruN -X exclude stamp-0.9.10/genome/sequencer.h pandora/genome/sequencer.h
+--- stamp-0.9.10/genome/sequencer.h
++++ pandora/genome/sequencer.h
 @@ -106,6 +106,7 @@
  
      /* For deallocation */
@@ -1000,9 +1002,9 @@ diff -ruN -X /tmp/exc master/stamp/genome/sequencer.h pandora-supplement/genome/
  
  } sequencer_t;
  
-diff -ruN -X /tmp/exc master/stamp/genome/table.c pandora-supplement/genome/table.c
---- master/stamp/genome/table.c	2026-10-29 16:21:09.424257971 +0900
-+++ pandora-supplement/genome/table.c	2026-10-29 16:21:09.426140689 +0900
+diff -ruN -X exclude stamp-0.9.10/genome/table.c pandora/genome/table.c
+--- stamp-0.9.10/genome/table.c
++++ pandora/genome/table.c
 @@ -88,12 +88,12 @@
      table_t* tablePtr;
      long i;

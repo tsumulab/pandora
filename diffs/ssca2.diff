@@ -1,6 +1,8 @@
-diff -ruN -X /tmp/exc master/stamp/ssca2/alg_radix_smp.c pandora-supplement/ssca2/alg_radix_smp.c
---- master/stamp/ssca2/alg_radix_smp.c	2014-11-29 12:36:52.000000000 +0900
-+++ pandora-supplement/ssca2/alg_radix_smp.c	2024-11-22 04:29:40.000000000 +0900
+# ssca2: STAMP 0.9.10 (github.com/kozyraki/stamp, commit 9222e27) -> PANDORA.
+# Build files (Makefile*, *.mk) and input files are excluded; see diffs/README.md.
+diff -ruN -X exclude stamp-0.9.10/ssca2/alg_radix_smp.c pandora/ssca2/alg_radix_smp.c
+--- stamp-0.9.10/ssca2/alg_radix_smp.c
++++ pandora/ssca2/alg_radix_smp.c
 @@ -193,9 +193,9 @@
                              long bitOff,
                              long m)
@@ -46,9 +48,9 @@ diff -ruN -X /tmp/exc master/stamp/ssca2/alg_radix_smp.c pandora-supplement/ssca
  }
  
  
-diff -ruN -X /tmp/exc master/stamp/ssca2/computeGraph.c pandora-supplement/ssca2/computeGraph.c
---- master/stamp/ssca2/computeGraph.c	2014-11-29 12:36:52.000000000 +0900
-+++ pandora-supplement/ssca2/computeGraph.c	2025-04-15 18:31:53.000000000 +0900
+diff -ruN -X exclude stamp-0.9.10/ssca2/computeGraph.c pandora/ssca2/computeGraph.c
+--- stamp-0.9.10/ssca2/computeGraph.c
++++ pandora/ssca2/computeGraph.c
 @@ -80,6 +80,12 @@
  static ULONGINT_T   global_outVertexListSize = 0;
  static ULONGINT_T*  global_impliedEdgeList   = NULL;
@@ -779,9 +781,9 @@ diff -ruN -X /tmp/exc master/stamp/ssca2/computeGraph.c pandora-supplement/ssca2
  
  /* =============================================================================
   *
-diff -ruN -X /tmp/exc master/stamp/ssca2/cutClusters.c pandora-supplement/ssca2/cutClusters.c
---- master/stamp/ssca2/cutClusters.c	2014-11-29 12:36:52.000000000 +0900
-+++ pandora-supplement/ssca2/cutClusters.c	2024-11-22 07:21:33.000000000 +0900
+diff -ruN -X exclude stamp-0.9.10/ssca2/cutClusters.c pandora/ssca2/cutClusters.c
+--- stamp-0.9.10/ssca2/cutClusters.c
++++ pandora/ssca2/cutClusters.c
 @@ -90,7 +90,10 @@
  static long       global_iter;
  static ULONGINT_T global_cliqueSize = 0;
@@ -893,9 +895,9 @@ diff -ruN -X /tmp/exc master/stamp/ssca2/cutClusters.c pandora-supplement/ssca2/
      thread_barrier_wait();
  
      cutSetIndex = global_cutSetIndex;
-diff -ruN -X /tmp/exc master/stamp/ssca2/genScalData.c pandora-supplement/ssca2/genScalData.c
---- master/stamp/ssca2/genScalData.c	2014-11-29 12:36:52.000000000 +0900
-+++ pandora-supplement/ssca2/genScalData.c	2024-11-22 07:21:33.000000000 +0900
+diff -ruN -X exclude stamp-0.9.10/ssca2/genScalData.c pandora/ssca2/genScalData.c
+--- stamp-0.9.10/ssca2/genScalData.c
++++ pandora/ssca2/genScalData.c
 @@ -90,7 +90,14 @@
  static ULONGINT_T* global_startVertex        = NULL;
  static ULONGINT_T* global_endVertex          = NULL;
@@ -1277,3 +1279,206 @@ diff -ruN -X /tmp/exc master/stamp/ssca2/genScalData.c pandora-supplement/ssca2/
  
  
  /* =============================================================================
+diff -ruN -X exclude stamp-0.9.10/ssca2/getStartLists.c pandora/ssca2/getStartLists.c
+--- stamp-0.9.10/ssca2/getStartLists.c
++++ pandora/ssca2/getStartLists.c
+@@ -82,7 +82,9 @@
+ static long*     global_i_edgeEndCounter   = NULL;
+ static edge*     global_maxIntWtList       = NULL;
+ static edge*     global_soughtStrWtList    = NULL;
+-
++#ifdef FINE_LOCK
++LOCK_T global_maxWeight_lock;
++#endif
+ 
+ /* =============================================================================
+  * getStartLists
+@@ -111,6 +113,12 @@
+     long i;
+     long i_start;
+     long i_stop;
++#ifdef FINE_LOCK
++    if(myId == 0){
++        LOCK_INIT(global_maxWeight_lock);
++    }
++    thread_barrier_wait();
++#endif
+     createPartition(0, GPtr->numEdges, myId, numThread, &i_start, &i_stop);
+ 
+     for (i = i_start; i < i_stop; i++) {
+@@ -118,14 +126,21 @@
+             maxWeight = GPtr->intWeight[i];
+         }
+     }
+-
++#ifndef FINE_LOCK
+     TM_BEGIN();
+     long tmp_maxWeight = (long)TM_SHARED_READ(global_maxWeight);
+     if (maxWeight > tmp_maxWeight) {
+         TM_SHARED_WRITE(global_maxWeight, maxWeight);
+     }
+     TM_END();
+-
++#else
++    LOCK(global_maxWeight_lock);
++    long tmp_maxWeight = (long)TM_SHARED_READ(global_maxWeight);
++    if (maxWeight > tmp_maxWeight) {
++        TM_SHARED_WRITE(global_maxWeight, maxWeight);
++    }
++    UNLOCK(global_maxWeight_lock);
++#endif
+     thread_barrier_wait();
+ 
+     maxWeight = global_maxWeight;
+diff -ruN -X exclude stamp-0.9.10/ssca2/getUserParameters.c pandora/ssca2/getUserParameters.c
+--- stamp-0.9.10/ssca2/getUserParameters.c
++++ pandora/ssca2/getUserParameters.c
+@@ -70,6 +70,7 @@
+ #include <stdlib.h>
+ #include "getUserParameters.h"
+ #include "globals.h"
++#include "thread.h"
+ 
+ 
+ /* =============================================================================
+@@ -124,7 +125,7 @@
+                 SCALE = atol(optarg);
+                 break;
+             case 't':
+-                THREADS = atol(optarg);
++                CORES = atol(optarg);
+                 break;
+             case 'u':
+                 PROB_UNIDIRECTIONAL = atof(optarg);
+@@ -161,7 +162,7 @@
+      * Scalable Data Generator parameters - defaults
+      */
+ 
+-    THREADS             = 1;
++    CORES               = 1;
+     SCALE               = 20;              /* binary scaling heuristic */
+     MAX_PARAL_EDGES     = 3;               /* between vertices. */
+     PERC_INT_WEIGHTS    = 0.6;             /* % int (vs. string) edge weights */
+@@ -182,8 +183,17 @@
+                                            /* 2 - Dynamic Array */
+ 
+     parseArgs(argc, argv); /* overrides default values set above */
+-
+-
++#  if 1
++    THREADS = CORES * THREADS_PER_CORE;
++    {
++        char* s = getenv("THR_PER_CORE");
++        if (s != NULL)  {
++            THREADS = CORES * strtol(s, NULL, 10);
++        }
++    }
++#else
++    THREADS = CORES;
++#endif
+     TOT_VERTICES        = (1<<SCALE);
+     MAX_CLIQUE_SIZE     = (1<<(SCALE/3));
+     MAX_INT_WEIGHT      = (1<<SCALE);      /* Max int value in edge weight */
+diff -ruN -X exclude stamp-0.9.10/ssca2/globals.c pandora/ssca2/globals.c
+--- stamp-0.9.10/ssca2/globals.c
++++ pandora/ssca2/globals.c
+@@ -81,6 +81,7 @@
+ long       MAX_CLUSTER_SIZE;
+ long       MAX_STRLEN;
+ long       K3_DS;
++long       CORES;
+ long       THREADS;
+ 
+ 
+diff -ruN -X exclude stamp-0.9.10/ssca2/globals.h pandora/ssca2/globals.h
+--- stamp-0.9.10/ssca2/globals.h
++++ pandora/ssca2/globals.h
+@@ -90,6 +90,7 @@
+ 
+ extern long       K3_DS;
+ 
++extern long       CORES;
+ extern long       THREADS;
+ 
+ 
+diff -ruN -X exclude stamp-0.9.10/ssca2/ssca2.c pandora/ssca2/ssca2.c
+--- stamp-0.9.10/ssca2/ssca2.c
++++ pandora/ssca2/ssca2.c
+@@ -142,9 +142,9 @@
+     getUserParameters(argc, (char** const) argv);
+ 
+     SIM_GET_NUM_CPU(THREADS);
+-    TM_STARTUP(THREADS);
++    TM_STARTUP(CORES);
+     P_MEMORY_STARTUP(THREADS);
+-    thread_startup(THREADS);
++    thread_startup(CORES, THREADS);
+ 
+     puts("");
+     printf("Number of processors:       %ld\n", THREADS);
+@@ -163,7 +163,7 @@
+ 
+     printf("\nScalable Data Generator - genScalData() beginning execution...\n");
+ 
+-    SDGdata = (graphSDG*)malloc(sizeof(graphSDG));
++    SDGdata = (graphSDG*)P_MALLOC(sizeof(graphSDG));
+     assert(SDGdata);
+ 
+     TIMER_T start;
+@@ -205,7 +205,7 @@
+ 
+     printf("\nKernel 1 - computeGraph() beginning execution...\n");
+ 
+-    G = (graph*)malloc(sizeof(graph));
++    G = (graph*)P_MALLOC(sizeof(graph));
+     assert(G);
+ 
+     computeGraph_arg_t computeGraphArgs;
+@@ -246,9 +246,9 @@
+ 
+     maxIntWtListSize = 0;
+     soughtStrWtListSize = 0;
+-    maxIntWtList = (edge*)malloc(sizeof(edge));
++    maxIntWtList = (edge*)P_MALLOC(sizeof(edge));
+     assert(maxIntWtList);
+-    soughtStrWtList = (edge*)malloc(sizeof(edge));
++    soughtStrWtList = (edge*)P_MALLOC(sizeof(edge));
+     assert(soughtStrWtList);
+ 
+     getStartLists_arg_t getStartListsArg;
+@@ -292,9 +292,9 @@
+ 
+     if (K3_DS == 0) {
+ 
+-        intWtVList = (V*)malloc(G->numVertices * maxIntWtListSize * sizeof(V));
++        intWtVList = (V*)P_MALLOC(G->numVertices * maxIntWtListSize * sizeof(V));
+         assert(intWtVList);
+-        strWtVList = (V*)malloc(G->numVertices * soughtStrWtListSize * sizeof(V));
++        strWtVList = (V*)P_MALLOC(G->numVertices * soughtStrWtListSize * sizeof(V));
+         assert(strWtVList);
+ 
+         findSubGraphs0_arg_t findSubGraphs0Arg;
+@@ -323,9 +323,9 @@
+ 
+     } else if (K3_DS == 1) {
+ 
+-        intWtVLList = (Vl**)malloc(maxIntWtListSize * sizeof(Vl*));
++        intWtVLList = (Vl**)P_MALLOC(maxIntWtListSize * sizeof(Vl*));
+         assert(intWtVLList);
+-        strWtVLList = (Vl**)malloc(soughtStrWtListSize * sizeof(Vl*));
++        strWtVLList = (Vl**)P_MALLOC(soughtStrWtListSize * sizeof(Vl*));
+         assert(strWtVLList);
+ 
+         findSubGraphs1_arg_t findSubGraphs1Arg;
+@@ -379,9 +379,9 @@
+ 
+     } else if (K3_DS == 2) {
+ 
+-        intWtVDList = (Vd *) malloc(maxIntWtListSize * sizeof(Vd));
++        intWtVDList = (Vd *) P_MALLOC(maxIntWtListSize * sizeof(Vd));
+         assert(intWtVDList);
+-        strWtVDList = (Vd *) malloc(soughtStrWtListSize * sizeof(Vd));
++        strWtVDList = (Vd *) P_MALLOC(soughtStrWtListSize * sizeof(Vd));
+         assert(strWtVDList);
+ 
+         findSubGraphs2_arg_t findSubGraphs2Arg;
