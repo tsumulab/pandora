@@ -11,7 +11,8 @@
 #   TinySTM 1.0.4 https://github.com/patrickmarlier/tinystm, tag v1.0.4 (tmware.org is gone)
 #   STAMP 0.9.10  https://github.com/kozyraki/stamp, commit 9222e27
 # then applies ae/stampede/{stampede,galois-stm,galois-htm}.diff, which are our
-# changes (HTM fallback path, double-precision kmeans, build fixes).
+# changes (HTM fallback path, Galois thread binding and abort handling, double-precision
+# kmeans, build fixes; see README, "Notes on the measurement setup").
 # A Galois mirror can be given with GALOIS_URL=... .
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"; ROOT="$(cd "$HERE/../.." && pwd)"

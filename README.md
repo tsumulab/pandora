@@ -263,10 +263,18 @@ its maximum.
   threads): `<cores>` OS workers, each multiplexing 4 fibers (TM) or 1 fiber (locks). STAMP
   and Stampede use one pthread per core (Table 2). As for the paper's measurements, no
   thread-to-core binding is applied (`ENABLE_BIND` stays off in `common/env.mk`).
-- **Containers.** Running inside Docker is fine for the measurements. Stampede's Galois
-  runtime disables its hardware-topology thread mapping when `/dev/cpuset` is absent and
-  prints a warning while building. The paper's machine has no `/dev/cpuset` either, so the
-  paper's Stampede runs had the mapping disabled too: Docker and host runs match the paper here.
+- **Stampede's thread binding.** Unlike PANDORA and STAMP, Stampede binds its threads to
+  CPUs, as in the paper's runs. Where `/dev/cpuset` exists, Galois maps threads with its
+  hardware-topology module (`HWTopoLinux.cpp`), which binds them. Where it does not, as on the
+  paper's machine and inside Docker, Stampede's build script turns that module off
+  (`-DUSE_HWTOPO=0`, with a warning while building) and Galois uses `HWTopoNone.cpp`
+  instead, which upstream does not bind at all; our patched `HWTopoNone.cpp`
+  (`ae/stampede/galois-{stm,htm}.diff`) binds thread i to CPU i+1, modulo the number of CPUs.
+  The paper's Stampede runs used this binding, and Docker and host runs on a machine without
+  `/dev/cpuset` behave alike. The HTM build assumes 40 CPUs, the paper's machine
+  (`GALOIS_USE_INTEL` in `HWTopoNone.cpp`); on a machine with fewer, binding a thread to a
+  CPU that does not exist fails with a warning and that thread runs unbound.
+- **Containers.** Running inside Docker is fine for the measurements (see the binding above).
 - **TinySTM statistics.** As in the paper, all TinySTM builds keep TinySTM's built-in
   commit/abort counters (`TM_STATISTICS`, `TM_STATISTICS2`); they only increment
   per-transaction counters on commit/abort. Performance runs of PANDORA and STAMP do not set
@@ -325,6 +333,17 @@ its maximum.
   such a run FAILED; running the same command again repeats only the failed runs.
 - **Stampede's HTM fallback.** Stampede has no fallback path for Intel TSX; we added one
   based on Nakaike et al. (`orig/stampede/benchmarks/htm/`, Sec. 6.1).
+- **Other changes to Stampede's Galois.** Besides the binding and the HTM fallback, our
+  patches to Galois 2.2.1 (`ae/stampede/galois-{stm,htm}.diff`, applied by `fetch.sh`)
+  change how it runs transactions, as in the paper's runs:
+  - abort handling is enabled for any number of threads (`couldAbort` in `ParallelWork.h`
+    tests `activeThreads >= 1` instead of `> 1`), so one-thread runs take the same
+    transactional path as parallel ones; in the HTM build it is no longer switched off;
+  - in the STM build, the `pause` instruction in Galois's spin-wait loops (`asmPause`) and
+    the `cpuid` pipeline flush (`flushInstructionPipeline`) are compiled out
+    (`include/Galois/Runtime/ll/CompilerSpecific.h`);
+  - both builds use `-O2`, and the STM build has a `USE_SEQ` option, not used for the paper,
+    that runs the loops without transactions.
 - **Starting over.** `ae/clean.sh` removes all build products; `ae/clean.sh --dist` also
   removes results and generated inputs, returning the tree to its shipped state.
 
