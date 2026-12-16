@@ -50,10 +50,10 @@ evaluation (Sec. 6.4; Sec. 5 footnote 1).
 |---|---|---|---|
 | Table 1 | STM design properties | descriptive (`backends/*/tm.h`, runtime sources) | -- |
 | Table 2 | execution environment per suite | Sec. 1 above | -- |
-| Table 3 | speedup at 40 cores at 1, 2, 4, 8 fibers/core | E1/E2 give the TinySTM points at 4 fibers/core, the fine-lock points at 1, and E2 kmeans_high on TinySTM at 1; the 2- and 8-fiber points and the other 1-fiber TinySTM and multi-fiber lock points are not scripted (see README, Not covered) | -- |
+| Table 3 | speedup at 40 cores at 1, 2, 4, 8 fibers/core | E6 | `data/table3.csv` |
 | Table 4 | #Tx, \|R\|/\|W\|, Tx time, aborts STAMP->PANDORA (TinySTM @ 40 cores) | E3 | `data/table4.csv` |
 | Table 4 | LOC ratio (fine/TM) | E4 | `data/loc.csv` |
-| Table 4 | Seq. ratio (sequential STAMP / sequential PANDORA) | not scripted (see README, Not covered) | `data/table4.csv` |
+| Table 4 | Seq. ratio (sequential STAMP / sequential PANDORA) | E7 | `data/table4.csv` |
 | Table 4 | switch gain (TinySTM @ 40 cores, switch on / off) | E2-full | `data/table4.csv`, `data/speedup.csv` (`Table4` rows) |
 | Fig. 1 | division-of-labor diagram | conceptual | -- |
 | Figs. 2, 3, 5 | speedup: genome, kmeans_high, ssca2, TinySTM panel | E1 | `data/speedup.csv` (`Fig2`, `Fig3`, `Fig5`) |

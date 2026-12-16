@@ -18,6 +18,7 @@ vacation_high 15.206107, vacation_low 11.56033, yada 6.1).
 - `speedup.csv` -- speedup data for Figures 2-11 and for Table 4's switch gain.
 - `switch_extra.csv` -- series of the authors' switch-comparison and exploratory charts.
 - `loc.csv` -- the LOC table behind Table 4's LOC ratio.
+- `table3.csv` -- Table 3.
 - `table4.csv` -- Table 4.
 
 ## `speedup.csv` (Figures 2-11, Table 4's switch gain)
@@ -94,5 +95,12 @@ time spent in transactions), `aborts_stamp` -> `aborts_pandora`, `loc_ratio_fine
 for yada), `seq_ratio` (sequential STAMP time over sequential PANDORA time) and `switch_gain`
 (from `speedup.csv`, see above), plus `aborts_pandora_noswitch` (the same instrumented build with switching off,
 quoted in Sec. 6.2, not a column of the printed table). Compare with E3 (`results/summary.csv`, series `stamp-tinystm-stats` and
-`pandora-tinystm-stats` at 40 cores) and E4.
+`pandora-tinystm-stats` at 40 cores), E4, and E7 for `seq_ratio` (`results/seq_ratio.csv`).
+
+## `table3.csv` (Table 3)
+
+Speedup at 40 cores at 1, 2, 4 and 8 fibers per core (`fpc1` ... `fpc8`), for TinySTM and the
+fine-grained lock on genome, kmeans_high and ssca2. TinySTM values are five-run means; the
+fine-lock values are single runs, except at one fiber per core, which is the five-run mean used
+throughout the paper. Compare with E6 (`results/table3.csv`).
 

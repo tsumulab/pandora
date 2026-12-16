@@ -1,7 +1,7 @@
 #!/bin/bash
 # Run the long experiments back to back, unattended, and record how long each took.
 #
-#   ae/run_all.sh [experiment ...]        default: E1 E1-full E2 E2-full E3 E4
+#   ae/run_all.sh [experiment ...]        default: E1 E1-full E2 E2-full E3 E4 E6 E7
 #
 # Meant for an overnight run, detached from the terminal, e.g.
 #   docker run -d --name pandora-ae-all -v "$PWD":/pandora pandora-ae ae/run_all.sh
@@ -10,7 +10,7 @@
 # Already finished runs are skipped, so the script can simply be restarted.
 set -uo pipefail
 source "$(dirname "$0")/common.sh"
-EXPS=("$@"); (( ${#EXPS[@]} )) || EXPS=(E1 E1-full E2 E2-full E3 E4)
+EXPS=("$@"); (( ${#EXPS[@]} )) || EXPS=(E1 E1-full E2 E2-full E3 E4 E6 E7)
 mkdir -p "$RESULTS"; LOG="$RESULTS/run_all.log"; T="$RESULTS/timings.csv"
 [[ -s $T ]] || echo "experiment,start,end,seconds,exit,cores,reps" > "$T"
 exec > >(tee -a "$LOG") 2>&1

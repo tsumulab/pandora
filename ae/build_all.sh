@@ -72,6 +72,7 @@ if WANT pandora; then
   done
   pandora_variant fine-lock   fine-lock
   pandora_variant coarse-lock coarse-lock
+  pandora_variant seq         seq                # sequential PANDORA (Table 4, Seq. ratio)
   pandora_variant tinystm tinystm-stats          AE_CFLAGS=-DTINYSTM_STATS
   pandora_variant tinystm tinystm-noswitch-stats AE_CFLAGS=-DTINYSTM_STATS NO_SWITCH=1
 fi

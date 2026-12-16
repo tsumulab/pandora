@@ -36,7 +36,7 @@ patches; run it once before building (Quick start, step 1).
 | Hardware | x86-64 Linux; the paper uses 40 cores, >= 8 cores recommended; Intel TSX only for the HTM results |
 | Software | Docker (or Podman/Apptainer) on a native x86-64 Linux host, or Ubuntu 20.04-24.04 without containers. Not supported: Docker Desktop on macOS or Windows |
 | Disk | ~3 GB including the image |
-| Time | ~10 min to build and smoke-test; ~1.5 h for the key experiments on 40 cores; ~14 h for all |
+| Time | ~10 min to build and smoke-test; ~1.5 h for the key experiments on 40 cores; ~15 h for all |
 
 ---
 
@@ -150,6 +150,8 @@ CORES="1 2 4 8 12 16 20 24 28 32 36 40" REPS=5 ae/experiments.sh E1   # the pape
 | E3 | `ae/experiments.sh E3` | Table 4 (#Tx, \|R\|/\|W\|, Tx time, aborts); abort ratios of Sec. 6.2 | 25 min |
 | E4 | `ae/experiments.sh E4` | Table 4, LOC ratio (fine-lock/TM) | < 1 min |
 | E5 (optional) | `sudo ae/experiments.sh E5` on the host (not in Docker) | Sec. 6.2 profiling breakdowns (perf) | 1 min (6 profiles; after a build) |
+| E6 | `ae/experiments.sh E6` | Table 3 (1, 2, 4, 8 fibers/core; TinySTM and fine lock at the largest core count) | ~20 min |
+| E7 | `ae/experiments.sh E7` | Table 4, Seq. ratio (sequential STAMP / sequential PANDORA) | ~35 min after E1-full; ~1 h alone |
 
 **Where to look.**
 
@@ -172,6 +174,9 @@ CORES="1 2 4 8 12 16 20 24 28 32 36 40" REPS=5 ae/experiments.sh E1   # the pape
   cores x execution time for the fraction reported in Table 4. Switch gain = `speedup` of
   `pandora-tinystm` over `pandora-tinystm-noswitch` at 40 cores (E2-full).
 - E4 prints the LOC table; it is deterministic and must equal `data/loc.csv`.
+- `results/table3.csv` (E6) and `results/seq_ratio.csv` (E7): Table 3 and Table 4's Seq. ratio,
+  written by `ae/collect.py` and printed at the end of the experiment; compare with
+  `data/table3.csv` and the `seq_ratio` column of `data/table4.csv`.
 
 **Series names** (see `ae/common.sh`):
 
@@ -179,7 +184,8 @@ CORES="1 2 4 8 12 16 20 24 28 32 36 40" REPS=5 ae/experiments.sh E1   # the pape
 |---|---|
 | `pandora-<tm>` | PANDORA/TM, `<tm>` in tinystm, tl2, norec, swisstm, rtm; 4 fibers/core, switching on |
 | `pandora-<tm>-noswitch` | same, switching off (Fig. 11, Table 4) |
-| `pandora-tinystm-1fpc` | PANDORA/TM on TinySTM at 1 fiber/core (Table 3, Sec. 6.2) |
+| `pandora-<b>-<k>fpc` | build `<b>` (e.g. `tinystm`, `fine-lock`) at `<k>` fibers/core instead of its default (Table 3, E6); `pandora-tinystm-1fpc` is Sec. 6.2's "about 14x" |
+| `pandora-seq` | sequential PANDORA, one thread (Table 4, Seq. ratio, E7) |
 | `pandora-fine-lock`, `pandora-coarse-lock` | PANDORA lock versions, 1 fiber/core |
 | `pandora-tinystm[-noswitch]-stats` | instrumented TinySTM build (Table 4, Sec. 6.2 abort counts) |
 | `stamp-<tm>`, `stamp-seq` | STAMP/TM; sequential STAMP = speedup denominator |
@@ -219,7 +225,9 @@ its maximum.
 - **C3 -- Runtime-side switching pays off where contention is high and not where it is
   low (Sec. 6.2, Fig. 11, Tables 3-4).** kmeans_high on TinySTM at 40 cores: ~31x with switching,
   ~12x without, ~14x at one fiber per core. ssca2: the non-switch configuration is about
-  3.5% faster. *E2, E2-full, E3.*
+  3.5% faster. More fibers per core help TinySTM on kmeans_high (more than double from one to
+  four) and cost the fine-grained lock about two thirds of its speedup; on ssca2 TinySTM is
+  fastest at one fiber, and genome is nearly indifferent (Table 3). *E2, E2-full, E3, E6.*
 - **C4 -- PANDORA reports where its own redesign does not help (ssca2; Sec. 6.2, Fig. 5).**
   Aborts rise from 7,903 (STAMP) to 107,916 (PANDORA) as transaction boundaries grow; on the
   STMs PANDORA/TM approaches the fine-grained lock except on NOrec, TinySTM leading. *E1, E1-full, E3.*
@@ -241,6 +249,9 @@ its maximum.
   function itself) and `top-children.txt` (including its callees). All numbers above are
   "self" shares, except the switch on abort, which is `cfibre_yield` in `top-children.txt`
   (`cfibre_yield` is called only from TinySTM's abort path, `backends/tinystm/tm.h`).*
+- **C8 -- The redesign's sequential cost (Sec. 6.1, Table 4, Seq. ratio).** Sequential PANDORA
+  is within 3% of sequential STAMP on kmeans and labyrinth and 22.5x faster on intruder, whose
+  redesign changes what reassembly costs. *E7.*
 
 **Not covered.**
 
@@ -250,9 +261,6 @@ its maximum.
   `ae/build_all.sh --htm`, and `experiments.sh` includes the `rtm`/`stampede-htm` series
   automatically when `/proc/cpuinfo` reports `rtm`.
 - **Absolute speedups and abort counts** depend on the machine and on timing.
-- **Table 3 beyond the series above** (TinySTM at 2 and 8 fibers per core, at 1 fiber on genome
-  and ssca2; the fine-grained lock at 2, 4 and 8) and **Table 4's Seq. ratio** (sequential
-  PANDORA) have no series in `ae/common.sh` yet; `data/table4.csv` holds the paper's values.
 
 ---
 

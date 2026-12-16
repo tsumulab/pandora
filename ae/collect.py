@@ -9,6 +9,10 @@ Writes
                        time and aborts, and speedup over sequential STAMP
                        (mean stamp-seq time for the same config and input size),
                        i.e. the same definition as the paper's figures.
+  results/table3.csv   Table 3 (E6): speedup at the largest core count measured, per
+                       fibers per core, TinySTM and fine lock; when E6 has run
+  results/seq_ratio.csv  Table 4's Seq. ratio (E7): sequential STAMP time over
+                       sequential PANDORA time; when E7 has run
 
 Only the Python 3 standard library is used.
 """
@@ -90,6 +94,50 @@ def parse(path):
     return meta, rec
 
 
+FPC_SERIES = re.compile(r"^pandora-(tinystm|fine-lock)(?:-(\d+)fpc)?$")
+DEFAULT_FPC = {"tinystm": 4, "fine-lock": 1}   # the paper's settings
+
+
+def write_tables(results, out):
+    """Table 3 (E6) and Table 4's Seq. ratio (E7) from the summary rows."""
+    # Table 3: speedup at the largest core count measured, per fibers per core
+    at = defaultdict(dict)       # (size, config, backend) -> {cores: {fpc: speedup}}
+    for r in out:
+        m = FPC_SERIES.match(r["series"])
+        if not m or not r.get("speedup"):
+            continue
+        k = int(m.group(2) or DEFAULT_FPC[m.group(1)])
+        at[(r["size"], r["config"], m.group(1))].setdefault(r["cores"], {})[k] = r["speedup"]
+    t3 = []
+    for (size, cfg, be), bycores in sorted(at.items()):
+        n = max(bycores)
+        if len(bycores[n]) < 2:          # only the default setting: E6 has not run
+            continue
+        t3.append(dict(size=size, config=cfg, configuration=be, cores=n,
+                       **{f"fpc{k}": bycores[n].get(k, "") for k in (1, 2, 4, 8)}))
+    if t3:
+        cols = ["size", "config", "configuration", "cores", "fpc1", "fpc2", "fpc4", "fpc8"]
+        with open(os.path.join(results, "table3.csv"), "w", newline="") as f:
+            w = csv.DictWriter(f, cols); w.writeheader(); w.writerows(t3)
+        print("Table 3 (speedup; fibers per core 1 / 2 / 4 / 8):")
+        for r in t3:
+            print(f"  {r['size']:5} {r['config']:12} {r['configuration']:9} c{r['cores']:<3} "
+                  + "  ".join(f"{r[c] or '-':>6}" for c in ("fpc1", "fpc2", "fpc4", "fpc8")))
+    # Table 4, Seq. ratio
+    t = {(r["size"], r["series"], r["config"]): float(r["time_mean"]) for r in out
+         if r["series"] in ("stamp-seq", "pandora-seq")}
+    sr = [dict(size=size, config=cfg, stamp_seq_s=f"{t[(size, 'stamp-seq', cfg)]:.6g}",
+               pandora_seq_s=f"{tp:.6g}", seq_ratio=f"{t[(size, 'stamp-seq', cfg)] / tp:.3g}")
+          for (size, s_, cfg), tp in sorted(t.items())
+          if s_ == "pandora-seq" and (size, "stamp-seq", cfg) in t and tp > 0]
+    if sr:
+        with open(os.path.join(results, "seq_ratio.csv"), "w", newline="") as f:
+            w = csv.DictWriter(f, list(sr[0])); w.writeheader(); w.writerows(sr)
+        print("Table 4, Seq. ratio (sequential STAMP / sequential PANDORA):")
+        for r in sr:
+            print(f"  {r['size']:5} {r['config']:14} {r['seq_ratio']:>6}")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--results", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "results"))
@@ -151,6 +199,8 @@ def main():
     with open(os.path.join(a.results, "summary.csv"), "w", newline="") as f:
         w = csv.DictWriter(f, scols); w.writeheader()
         for r in out: w.writerow({c: r.get(c, "") for c in scols})
+
+    write_tables(a.results, out)
 
     bad = [r for r in rows if r["exit"] != "0" or r.get("valid") == "no"]
     print(f"{len(rows)} runs parsed, {len(out)} summary rows, {len(bad)} failed/invalid runs")
