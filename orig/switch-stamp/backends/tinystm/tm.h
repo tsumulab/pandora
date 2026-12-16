@@ -59,7 +59,7 @@
                                   } \
                                   ULT_INIT(numCore); \
                                   stm_init(); \
-                                  mod_mem_init(0); \
+                                  mod_mem_init(1); /* GC: only if TinySTM has EPOCH_GC */ \
                                   if (getenv("STM_STATS") != NULL) { \
                                     mod_stats_init(); \
                                   }
