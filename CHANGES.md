@@ -1,6 +1,6 @@
 # Changes
 
-## 1.2.0 (2026-12-16)
+## 1.2.0 (2026-12-17)
 
 Fixes and documentation prompted by the paper's artifact evaluation. The paper's numbers are
 unaffected: none of the changes below alters a build used for them.
