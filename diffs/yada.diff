@@ -1,6 +1,8 @@
-diff -ruN -X /tmp/exc master/stamp/yada/element.c pandora-supplement/yada/element.c
---- master/stamp/yada/element.c	2014-11-29 12:36:52.000000000 +0900
-+++ pandora-supplement/yada/element.c	2025-04-25 07:44:36.000000000 +0900
+# yada: STAMP 0.9.10 (github.com/kozyraki/stamp, commit 9222e27) -> PANDORA.
+# Build files (Makefile*, *.mk) and input files are excluded; see diffs/README.md.
+diff -ruN -X exclude stamp-0.9.10/yada/element.c pandora/yada/element.c
+--- stamp-0.9.10/yada/element.c
++++ pandora/yada/element.c
 @@ -367,6 +367,18 @@
  }
  
@@ -68,9 +70,9 @@ diff -ruN -X /tmp/exc master/stamp/yada/element.c pandora-supplement/yada/elemen
              }
          }
      }
-diff -ruN -X /tmp/exc master/stamp/yada/element.h pandora-supplement/yada/element.h
---- master/stamp/yada/element.h	2014-11-29 12:36:52.000000000 +0900
-+++ pandora-supplement/yada/element.h	2026-07-13 17:48:25.000000000 +0900
+diff -ruN -X exclude stamp-0.9.10/yada/element.h pandora/yada/element.h
+--- stamp-0.9.10/yada/element.h
++++ pandora/yada/element.h
 @@ -111,6 +111,8 @@
  long
  element_mapCompare (const pair_t* aPtr, const pair_t* bPtr);
@@ -80,30 +82,9 @@ diff -ruN -X /tmp/exc master/stamp/yada/element.h pandora-supplement/yada/elemen
  
  /* =============================================================================
   * element_alloc
-Binary files master/stamp/yada/inputs/633.2.ele.gz and pandora-supplement/yada/inputs/633.2.ele.gz differ
-Binary files master/stamp/yada/inputs/633.2.node.gz and pandora-supplement/yada/inputs/633.2.node.gz differ
-Binary files master/stamp/yada/inputs/633.2.poly.gz and pandora-supplement/yada/inputs/633.2.poly.gz differ
-Binary files master/stamp/yada/inputs/dots.2.ele.gz and pandora-supplement/yada/inputs/dots.2.ele.gz differ
-Binary files master/stamp/yada/inputs/dots.2.node.gz and pandora-supplement/yada/inputs/dots.2.node.gz differ
-Binary files master/stamp/yada/inputs/dots.2.poly.gz and pandora-supplement/yada/inputs/dots.2.poly.gz differ
-Binary files master/stamp/yada/inputs/ladder.2.ele.gz and pandora-supplement/yada/inputs/ladder.2.ele.gz differ
-Binary files master/stamp/yada/inputs/ladder.2.node.gz and pandora-supplement/yada/inputs/ladder.2.node.gz differ
-Binary files master/stamp/yada/inputs/ladder.2.poly.gz and pandora-supplement/yada/inputs/ladder.2.poly.gz differ
-Binary files master/stamp/yada/inputs/spiral.2.ele.gz and pandora-supplement/yada/inputs/spiral.2.ele.gz differ
-Binary files master/stamp/yada/inputs/spiral.2.node.gz and pandora-supplement/yada/inputs/spiral.2.node.gz differ
-Binary files master/stamp/yada/inputs/spiral.2.poly.gz and pandora-supplement/yada/inputs/spiral.2.poly.gz differ
-Binary files master/stamp/yada/inputs/ttimeu10000.2.ele.gz and pandora-supplement/yada/inputs/ttimeu10000.2.ele.gz differ
-Binary files master/stamp/yada/inputs/ttimeu10000.2.node.gz and pandora-supplement/yada/inputs/ttimeu10000.2.node.gz differ
-Binary files master/stamp/yada/inputs/ttimeu10000.2.poly.gz and pandora-supplement/yada/inputs/ttimeu10000.2.poly.gz differ
-Binary files master/stamp/yada/inputs/ttimeu100000.2.ele.gz and pandora-supplement/yada/inputs/ttimeu100000.2.ele.gz differ
-Binary files master/stamp/yada/inputs/ttimeu100000.2.node.gz and pandora-supplement/yada/inputs/ttimeu100000.2.node.gz differ
-Binary files master/stamp/yada/inputs/ttimeu100000.2.poly.gz and pandora-supplement/yada/inputs/ttimeu100000.2.poly.gz differ
-Binary files master/stamp/yada/inputs/ttimeu1000000.2.ele.gz and pandora-supplement/yada/inputs/ttimeu1000000.2.ele.gz differ
-Binary files master/stamp/yada/inputs/ttimeu1000000.2.node.gz and pandora-supplement/yada/inputs/ttimeu1000000.2.node.gz differ
-Binary files master/stamp/yada/inputs/ttimeu1000000.2.poly.gz and pandora-supplement/yada/inputs/ttimeu1000000.2.poly.gz differ
-diff -ruN -X /tmp/exc master/stamp/yada/mesh.c pandora-supplement/yada/mesh.c
---- master/stamp/yada/mesh.c	2014-11-29 12:36:52.000000000 +0900
-+++ pandora-supplement/yada/mesh.c	2026-07-13 17:48:19.000000000 +0900
+diff -ruN -X exclude stamp-0.9.10/yada/mesh.c pandora/yada/mesh.c
+--- stamp-0.9.10/yada/mesh.c
++++ pandora/yada/mesh.c
 @@ -100,7 +100,7 @@
  mesh_t*
  mesh_alloc ()
@@ -298,9 +279,9 @@ diff -ruN -X /tmp/exc master/stamp/yada/mesh.c pandora-supplement/yada/mesh.c
      MAP_FREE(edgeMapPtr);
  
      return numElement;
-diff -ruN -X /tmp/exc master/stamp/yada/region.c pandora-supplement/yada/region.c
---- master/stamp/yada/region.c	2014-11-29 12:36:52.000000000 +0900
-+++ pandora-supplement/yada/region.c	2026-07-13 17:48:08.000000000 +0900
+diff -ruN -X exclude stamp-0.9.10/yada/region.c pandora/yada/region.c
+--- stamp-0.9.10/yada/region.c
++++ pandora/yada/region.c
 @@ -107,7 +107,7 @@
          assert(regionPtr->beforeListPtr);
          regionPtr->borderListPtr = PLIST_ALLOC(&element_listCompareEdge);
@@ -412,9 +393,9 @@ diff -ruN -X /tmp/exc master/stamp/yada/region.c pandora-supplement/yada/region.
  /* =============================================================================
   * TMregion_transferBad
   * =============================================================================
-diff -ruN -X /tmp/exc master/stamp/yada/region.h pandora-supplement/yada/region.h
---- master/stamp/yada/region.h	2014-11-29 12:36:52.000000000 +0900
-+++ pandora-supplement/yada/region.h	2026-07-13 17:48:05.000000000 +0900
+diff -ruN -X exclude stamp-0.9.10/yada/region.h pandora/yada/region.h
+--- stamp-0.9.10/yada/region.h
++++ pandora/yada/region.h
 @@ -123,6 +123,14 @@
  
  
@@ -430,9 +411,9 @@ diff -ruN -X /tmp/exc master/stamp/yada/region.h pandora-supplement/yada/region.
   * TMregion_transferBad
   * =============================================================================
   */
-diff -ruN -X /tmp/exc master/stamp/yada/yada.c pandora-supplement/yada/yada.c
---- master/stamp/yada/yada.c	2014-11-29 12:36:52.000000000 +0900
-+++ pandora-supplement/yada/yada.c	2026-07-13 17:47:52.000000000 +0900
+diff -ruN -X exclude stamp-0.9.10/yada/yada.c pandora/yada/yada.c
+--- stamp-0.9.10/yada/yada.c
++++ pandora/yada/yada.c
 @@ -88,6 +88,7 @@
  
  

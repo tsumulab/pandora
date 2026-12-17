@@ -57,7 +57,10 @@ args_of() {
 #   pandora-<tm>-noswitch   PANDORA/TM, switch off, 4 fibers/core (Fig. 11, Table 4)
 #   pandora-fine-lock       PANDORA/fine-lock, 1 fiber/core
 #   pandora-coarse-lock     PANDORA/coarse-lock, 1 fiber/core
-#   pandora-tinystm-1fpc    PANDORA/TM on TinySTM at 1 fiber/core (kmeans, Sec. 6.2 and Table 3: "about 14x")
+#   pandora-<b>-<k>fpc      any PANDORA build <b> run at <k> fibers/core instead of its default
+#                           (Table 3: tinystm and fine-lock at 1, 2, 4, 8; e.g. pandora-tinystm-1fpc,
+#                           kmeans at 1 fiber/core, Sec. 6.2: "about 14x")
+#   pandora-seq             sequential PANDORA, 1 thread (Table 4, Seq. ratio)
 #   pandora-tinystm-stats           instrumented TinySTM build, switch on  (Table 4)
 #   pandora-tinystm-noswitch-stats  instrumented TinySTM build, switch off (Sec. 6.2 abort ratios)
 #   stamp-<tm>              STAMP/TM (1 pthread/core)
@@ -69,8 +72,8 @@ args_of() {
 # ---------------------------------------------------------------------------
 series_bin() {
   local s=$1 c=$2 b; b=$(bin_of "$c")
+  [[ $s =~ ^(pandora-.*)-[0-9]+fpc$ ]] && s=${BASH_REMATCH[1]}
   case $s in
-    pandora-tinystm-1fpc) echo "$ROOT/build/tinystm/$b" ;;
     pandora-*)       echo "$ROOT/build/${s#pandora-}/$b" ;;
     stamp-*-stats)   s=${s%-stats}; echo "$STAMP_DIR/build/${s#stamp-}/$b" ;;
     stamp-*)         echo "$STAMP_DIR/build/${s#stamp-}/$b" ;;
@@ -81,8 +84,9 @@ series_bin() {
 
 # fibers per core for a series (PANDORA only; others ignore it)
 series_tpc() {
+  [[ $1 =~ -([0-9]+)fpc$ ]] && { echo "${BASH_REMATCH[1]}"; return; }
   case $1 in
-    pandora-fine-lock|pandora-coarse-lock|pandora-tinystm-1fpc) echo 1 ;;
+    pandora-fine-lock|pandora-coarse-lock|pandora-seq) echo 1 ;;
     pandora-*) echo 4 ;;
     *) echo 1 ;;
   esac
@@ -91,7 +95,7 @@ series_tpc() {
 # build the command line for one run: run_cmd <series> <config> <cores> <size>
 run_cmd() {
   local s=$1 c=$2 n=$3 size=$4
-  [[ $s == stamp-seq ]] && n=1
+  [[ $s == stamp-seq || $s == pandora-seq ]] && n=1
   echo "$(series_bin "$s" "$c") $(thr_flag "$c")$n $(args_of "$c" "$size")"
 }
 

@@ -1,0 +1,7 @@
+config,configuration,fpc1,fpc2,fpc4,fpc8
+genome,tinystm,21.3,21.4,21.2,20.1
+genome,fine-lock,22.4,22.2,21.9,21.0
+kmeans_high,tinystm,14.0,31.2,31.5,28.9
+kmeans_high,fine-lock,35.8,16.7,13.1,11.6
+ssca2,tinystm,12.4,11.0,8.9,6.4
+ssca2,fine-lock,9.0,8.3,7.1,5.8

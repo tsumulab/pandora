@@ -11,8 +11,9 @@ figure or table, and where the paper's own numbers are.
 | CPU | Intel Xeon Platinum 8380 (Ice Lake), 1 socket, 40 cores, 2.30 GHz; HT off, Turbo off | your machine |
 | Memory / caches | 64 GB; L1D 1.9 MiB / L2 50 MiB / L3 60 MiB | -- |
 | OS / compiler | Ubuntu 20.04, gcc/g++ 9.4.0, `-O2` | `docker/Dockerfile` (same) |
-| Allocator | TCMalloc: gperftools 2.13 with eightfold transfer batches (Table 2, note c) | same (`allocator/`, `common/env.mk`) |
+| Allocator | TCMalloc: gperftools 2.13 with eightfold transfer batches (Table 2, note a) | same (`allocator/`, `common/env.mk`) |
 | Threads | PANDORA TM: 4 fibers/core (libfibre); PANDORA locks: 1 fiber/core; STAMP and Stampede: 1 pthread/core | same (`ae/common.sh`: `series_tpc`) |
+| Thread binding | none for PANDORA and STAMP; per core for Stampede (Table 2) | same (README, "Stampede's thread binding") |
 | Repetitions | mean of 5 runs; cores 1, 2, 4, 8, 12, ..., 40 | default 3 runs at 1, N/2, N; `REPS`, `CORES` to change |
 | Speedup | over sequential STAMP on the same input | same (`ae/collect.py`) |
 
@@ -50,10 +51,10 @@ evaluation (Sec. 6.4; Sec. 5 footnote 1).
 |---|---|---|---|
 | Table 1 | STM design properties | descriptive (`backends/*/tm.h`, runtime sources) | -- |
 | Table 2 | execution environment per suite | Sec. 1 above | -- |
-| Table 3 | speedup at 40 cores at 1, 2, 4, 8 fibers/core | E1/E2 give the TinySTM points at 4 fibers/core, the fine-lock points at 1, and E2 kmeans_high on TinySTM at 1; the 2- and 8-fiber points and the other 1-fiber TinySTM and multi-fiber lock points are not scripted (see README, Not covered) | -- |
+| Table 3 | speedup at 40 cores at 1, 2, 4, 8 fibers/core | E6 | `data/table3.csv` |
 | Table 4 | #Tx, \|R\|/\|W\|, Tx time, aborts STAMP->PANDORA (TinySTM @ 40 cores) | E3 | `data/table4.csv` |
 | Table 4 | LOC ratio (fine/TM) | E4 | `data/loc.csv` |
-| Table 4 | Seq. ratio (sequential STAMP / sequential PANDORA) | not scripted (see README, Not covered) | `data/table4.csv` |
+| Table 4 | Seq. ratio (sequential STAMP / sequential PANDORA) | E7 | `data/table4.csv` |
 | Table 4 | switch gain (TinySTM @ 40 cores, switch on / off) | E2-full | `data/table4.csv`, `data/speedup.csv` (`Table4` rows) |
 | Fig. 1 | division-of-labor diagram | conceptual | -- |
 | Figs. 2, 3, 5 | speedup: genome, kmeans_high, ssca2, TinySTM panel | E1 | `data/speedup.csv` (`Fig2`, `Fig3`, `Fig5`) |

@@ -1,6 +1,8 @@
-diff -ruN -X /tmp/exc master/stamp/kmeans/README pandora-supplement/kmeans/README
---- master/stamp/kmeans/README	2014-11-29 12:36:52.000000000 +0900
-+++ pandora-supplement/kmeans/README	2024-11-22 04:29:38.000000000 +0900
+# kmeans: STAMP 0.9.10 (github.com/kozyraki/stamp, commit 9222e27) -> PANDORA.
+# Build files (Makefile*, *.mk) and input files are excluded; see diffs/README.md.
+diff -ruN -X exclude stamp-0.9.10/kmeans/README pandora/kmeans/README
+--- stamp-0.9.10/kmeans/README
++++ pandora/kmeans/README
 @@ -48,7 +48,7 @@
  instead:
  
@@ -10,9 +12,9 @@ diff -ruN -X /tmp/exc master/stamp/kmeans/README pandora-supplement/kmeans/READM
  
  
  Input Files
-diff -ruN -X /tmp/exc master/stamp/kmeans/cluster.c pandora-supplement/kmeans/cluster.c
---- master/stamp/kmeans/cluster.c	2014-11-29 12:36:52.000000000 +0900
-+++ pandora-supplement/kmeans/cluster.c	2026-07-22 16:27:02.000000000 +0900
+diff -ruN -X exclude stamp-0.9.10/kmeans/cluster.c pandora/kmeans/cluster.c
+--- stamp-0.9.10/kmeans/cluster.c
++++ pandora/kmeans/cluster.c
 @@ -107,14 +107,14 @@
   * extractMoments
   * =============================================================================
@@ -123,9 +125,9 @@ diff -ruN -X /tmp/exc master/stamp/kmeans/cluster.c pandora-supplement/kmeans/cl
      random_free(randomPtr);
  
      return 0;
-diff -ruN -X /tmp/exc master/stamp/kmeans/cluster.h pandora-supplement/kmeans/cluster.h
---- master/stamp/kmeans/cluster.h	2014-11-29 12:36:52.000000000 +0900
-+++ pandora-supplement/kmeans/cluster.h	2024-11-22 04:29:38.000000000 +0900
+diff -ruN -X exclude stamp-0.9.10/kmeans/cluster.h pandora/kmeans/cluster.h
+--- stamp-0.9.10/kmeans/cluster.h
++++ pandora/kmeans/cluster.h
 @@ -74,17 +74,17 @@
   */
  int
@@ -155,9 +157,9 @@ diff -ruN -X /tmp/exc master/stamp/kmeans/cluster.h pandora-supplement/kmeans/cl
  );
  
  
-diff -ruN -X /tmp/exc master/stamp/kmeans/common.c pandora-supplement/kmeans/common.c
---- master/stamp/kmeans/common.c	2014-11-29 12:36:52.000000000 +0900
-+++ pandora-supplement/kmeans/common.c	2024-11-22 04:29:38.000000000 +0900
+diff -ruN -X exclude stamp-0.9.10/kmeans/common.c pandora/kmeans/common.c
+--- stamp-0.9.10/kmeans/common.c
++++ pandora/kmeans/common.c
 @@ -72,11 +72,11 @@
   * -- multi-dimensional spatial Euclid distance square
   * =============================================================================
@@ -200,9 +202,9 @@ diff -ruN -X /tmp/exc master/stamp/kmeans/common.c pandora-supplement/kmeans/com
          dist = common_euclidDist2(pt, pts[i], nfeatures);  /* no need square root */
          if ((dist / max_dist) < limit) {
              max_dist = dist;
-diff -ruN -X /tmp/exc master/stamp/kmeans/common.h pandora-supplement/kmeans/common.h
---- master/stamp/kmeans/common.h	2014-11-29 12:36:52.000000000 +0900
-+++ pandora-supplement/kmeans/common.h	2024-11-22 04:29:38.000000000 +0900
+diff -ruN -X exclude stamp-0.9.10/kmeans/common.h pandora/kmeans/common.h
+--- stamp-0.9.10/kmeans/common.h
++++ pandora/kmeans/common.h
 @@ -72,14 +72,18 @@
  #  define FLT_MAX 3.40282347e+38
  #endif
@@ -239,20 +241,9 @@ diff -ruN -X /tmp/exc master/stamp/kmeans/common.h pandora-supplement/kmeans/com
  
  
  #endif /* COMMON_H */
-Binary files master/stamp/kmeans/inputs/color.gz and pandora-supplement/kmeans/inputs/color.gz differ
-Binary files master/stamp/kmeans/inputs/color100.gz and pandora-supplement/kmeans/inputs/color100.gz differ
-Binary files master/stamp/kmeans/inputs/edge.gz and pandora-supplement/kmeans/inputs/edge.gz differ
-Binary files master/stamp/kmeans/inputs/edge100.gz and pandora-supplement/kmeans/inputs/edge100.gz differ
-Binary files master/stamp/kmeans/inputs/generate.py.gz and pandora-supplement/kmeans/inputs/generate.py.gz differ
-Binary files master/stamp/kmeans/inputs/random-n16384-d24-c16.txt.gz and pandora-supplement/kmeans/inputs/random-n16384-d24-c16.txt.gz differ
-Binary files master/stamp/kmeans/inputs/random-n2048-d16-c16.txt.gz and pandora-supplement/kmeans/inputs/random-n2048-d16-c16.txt.gz differ
-Binary files master/stamp/kmeans/inputs/random-n65536-d32-c16.txt.gz and pandora-supplement/kmeans/inputs/random-n65536-d32-c16.txt.gz differ
-Binary files master/stamp/kmeans/inputs/random1000_12.gz and pandora-supplement/kmeans/inputs/random1000_12.gz differ
-Binary files master/stamp/kmeans/inputs/random50000_12.gz and pandora-supplement/kmeans/inputs/random50000_12.gz differ
-Binary files master/stamp/kmeans/inputs/texture100.gz and pandora-supplement/kmeans/inputs/texture100.gz differ
-diff -ruN -X /tmp/exc master/stamp/kmeans/kmeans.c pandora-supplement/kmeans/kmeans.c
---- master/stamp/kmeans/kmeans.c	2014-11-29 12:36:52.000000000 +0900
-+++ pandora-supplement/kmeans/kmeans.c	2024-11-22 04:29:38.000000000 +0900
+diff -ruN -X exclude stamp-0.9.10/kmeans/kmeans.c pandora/kmeans/kmeans.c
+--- stamp-0.9.10/kmeans/kmeans.c
++++ pandora/kmeans/kmeans.c
 @@ -129,7 +129,7 @@
          "       -n min_clusters: minimum number of clusters allowed\n"
          "       -z             : don't zscore transform data\n"
@@ -439,9 +430,9 @@ diff -ruN -X /tmp/exc master/stamp/kmeans/kmeans.c pandora-supplement/kmeans/kme
  
      GOTO_SIM();
  
-diff -ruN -X /tmp/exc master/stamp/kmeans/normal.c pandora-supplement/kmeans/normal.c
---- master/stamp/kmeans/normal.c	2014-11-29 12:36:52.000000000 +0900
-+++ pandora-supplement/kmeans/normal.c	2025-03-24 11:37:47.000000000 +0900
+diff -ruN -X exclude stamp-0.9.10/kmeans/normal.c pandora/kmeans/normal.c
+--- stamp-0.9.10/kmeans/normal.c
++++ pandora/kmeans/normal.c
 @@ -8,6 +8,16 @@
   * Author:
   *
@@ -1181,9 +1172,9 @@ diff -ruN -X /tmp/exc master/stamp/kmeans/normal.c pandora-supplement/kmeans/nor
   */
 +
 + 
-diff -ruN -X /tmp/exc master/stamp/kmeans/normal.h pandora-supplement/kmeans/normal.h
---- master/stamp/kmeans/normal.h	2014-11-29 12:36:52.000000000 +0900
-+++ pandora-supplement/kmeans/normal.h	2024-11-22 04:29:38.000000000 +0900
+diff -ruN -X exclude stamp-0.9.10/kmeans/normal.h pandora/kmeans/normal.h
+--- stamp-0.9.10/kmeans/normal.h
++++ pandora/kmeans/normal.h
 @@ -79,13 +79,13 @@
   * normal_exec
   * =============================================================================

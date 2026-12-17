@@ -7,9 +7,18 @@ trees by hand.
 
 ## Baselines
 
-- **STAMP** -- the original Stanford STAMP distribution (the `*.diff` workload files and
-  `lib.diff` are taken against it).
-- **TinySTM 1.0.5** -- upstream TinySTM (`tinystm.diff`).
+- **STAMP 0.9.10** -- the original Stanford STAMP distribution (github.com/kozyraki/stamp,
+  commit 9222e27); the workload files and `lib.diff` are taken against it. Build files
+  (`Makefile*`, `*.mk`) and input files are left out; the inputs are described in `NOTICE`.
+- **TinySTM 1.0.5** -- upstream TinySTM (github.com/patrickmarlier/tinystm, tag v1.0.5;
+  `tinystm.diff`).
+
+`diffs/make_diffs.sh` regenerates all of them except `libfibre.diff` from these sources, and
+`diffs/make_diffs.sh --check` reports whether the shipped ones are up to date. Applied to the
+pristine sources (`patch -E -p1`), each reproduces this tree's files exactly, apart from the
+files left out. Before version 1.2, `ssca2.diff` lacked five of ssca2's changed files
+(`getStartLists.c`, `getUserParameters.c`, `globals.c`, `globals.h`, `ssca2.c`), and the
+diffs of kmeans, labyrinth and yada listed their input files.
 
 ## Workload redesigns (paper Sec. 5.2)
 
@@ -47,7 +56,9 @@ excluded: PANDORA replaces STAMP's per-flavor Makefiles with a unified build
   -DTM_STATISTICS2`, i.e. the commit/abort counts) and selects POSIX TLS (`-DTLS_POSIX`
   instead of `-DTLS_COMPILER`, so thread-local TM state follows libfibre's fibres).
   `Makefile.common` disables FORTIFY (`-U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0`; see INSTALL.md
-  troubleshooting: libfibre + `siglongjmp`). Architecture/vendor subtrees (`asf/`,
+  troubleshooting: libfibre + `siglongjmp`). `Makefile` also accepts `EPOCH_GC=1`, which
+  turns on TinySTM's epoch-based memory reclamation (off by default, as in the paper; see the
+  README, "Known issues"). Architecture/vendor subtrees (`asf/`,
   `atomic_ops/`, `abi/`, `test/`, `doc/`) are excluded from this diff.
 
 - The per-transaction **measurement** instrumentation for Table 4 (read/write-set sizes and
@@ -71,19 +82,7 @@ excluded: PANDORA replaces STAMP's per-flavor Makefiles with a unified build
 
 ## Regenerating these diffs
 
-With pristine baselines in `master/stamp` and `master/tinystm-1.0.5` (siblings of the
-supplement), from the directory that contains both trees:
-
 ```bash
-# workloads (+ lib): exclude build artifacts and build files
-printf '%s\n' '*.o' '*.a' '*.so' '.git' 'build' 'Makefile*' '*.mk' > /tmp/exc
-for w in genome intruder kmeans labyrinth ssca2 vacation yada lib; do
-  diff -ruN -X /tmp/exc master/stamp/$w pandora-supplement/$w > pandora-supplement/diffs/$w.diff
-done
-
-# tinystm: keep Makefiles, drop arch/vendor/build subtrees
-printf '%s\n' '*.o' '*.a' '*.so' '.git' 'doc' 'test' 'test-asf' 'asf' 'atomic_ops' 'abi' 'lib' \
-  > /tmp/exc_rt
-diff -ruN -X /tmp/exc_rt master/tinystm-1.0.5 pandora-supplement/tinySTM-1.0.5 \
-  > pandora-supplement/diffs/tinystm.diff
+diffs/make_diffs.sh           # needs git and network access to GitHub
+diffs/make_diffs.sh --check   # only compare with the shipped diffs
 ```

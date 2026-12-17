@@ -3135,56 +3135,6 @@ diff -ruN -x inputs -x .git -x build -x build-ae -x doc -x 'Galois-2.2.1*' -x '*
  
  app(labyrinth ${sources})
  target_link_libraries(labyrinthg m)
-diff -ruN -x inputs -x .git -x build -x build-ae -x doc -x 'Galois-2.2.1*' -x '*.o' -x '*.a' -x '*.so' a/benchmarks/stamp-g/yada/region.cpp b/benchmarks/stamp-g/yada/region.cpp
---- a/benchmarks/stamp-g/yada/region.cpp	2026-11-09 11:50:14.245916944 +0900
-+++ b/benchmarks/stamp-g/yada/region.cpp	2025-05-13 08:54:57.000000000 +0900
-@@ -169,7 +169,8 @@
-     while (list_iter_hasNext(&it, beforeListPtr)) {
-         element_t* beforeElementPtr =
-             (element_t*)list_iter_next(&it, beforeListPtr);
--        refineLog.meshRemove(meshPtr, beforeElementPtr);
-+        // refineLog.meshRemove(meshPtr, beforeElementPtr);
-+        TMMESH_REMOVE(meshPtr, beforeElementPtr);
-     }
- 
-     numDelta -= PLIST_GETSIZE(beforeListPtr);
-@@ -188,12 +189,14 @@
-         coordinates[1] = *(coordinate_t*)(edgePtr->firstPtr);
-         element_t* aElementPtr = TMELEMENT_ALLOC(coordinates, 2, alloc);
-         assert(aElementPtr);
--        refineLog.meshInsert(meshPtr, aElementPtr, edgeMapPtr);
-+        // refineLog.meshInsert(meshPtr, aElementPtr, edgeMapPtr);
-+        TMMESH_INSERT(meshPtr, aElementPtr, edgeMapPtr);
- 
-         coordinates[1] = *(coordinate_t*)(edgePtr->secondPtr);
-         element_t* bElementPtr = TMELEMENT_ALLOC(coordinates, 2, alloc);
-         assert(bElementPtr);
--        refineLog.meshInsert(meshPtr, bElementPtr, edgeMapPtr);
-+        // refineLog.meshInsert(meshPtr, bElementPtr, edgeMapPtr);
-+        TMMESH_INSERT(meshPtr, bElementPtr, edgeMapPtr);
- 
- #if 0
-         bool_t status;
-@@ -223,7 +226,8 @@
-         coordinates[2] = *(coordinate_t*)(borderEdgePtr->secondPtr);
-         afterElementPtr = TMELEMENT_ALLOC(coordinates, 3, alloc);
-         assert(afterElementPtr);
--        refineLog.meshInsert(meshPtr, afterElementPtr, edgeMapPtr);
-+        // refineLog.meshInsert(meshPtr, afterElementPtr, edgeMapPtr);
-+        TMMESH_INSERT(meshPtr, afterElementPtr, edgeMapPtr);
-         if (element_isBad(afterElementPtr)) {
-             TMaddToBadVector(TM_ARG  badVectorPtr, afterElementPtr);
-         }
-@@ -366,7 +370,8 @@
-                                           &edgeMap);
-         bool isDone = false;
-         if (encroachElementPtr) {
--            refineLog.setIsReferenced(encroachElementPtr, TRUE);
-+            // refineLog.setIsReferenced(encroachElementPtr, TRUE);
-+            element_setIsReferenced(encroachElementPtr, TRUE);
-             numDelta += TMregion_refine(TM_ARG
-                                         regionPtr,
-                                         encroachElementPtr,
 diff -ruN -x inputs -x .git -x build -x build-ae -x doc -x 'Galois-2.2.1*' -x '*.o' -x '*.a' -x '*.so' a/benchmarks/stamp-grun/kmeans/cluster.c b/benchmarks/stamp-grun/kmeans/cluster.c
 --- a/benchmarks/stamp-grun/kmeans/cluster.c	2026-11-09 11:50:13.000000000 +0900
 +++ b/benchmarks/stamp-grun/kmeans/cluster.c	2026-10-30 12:57:09.000000000 +0900

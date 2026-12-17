@@ -66,7 +66,9 @@ Baselines (orig/)
                         TinySTM 1.0.5, TL2, NOrec, SwissTM and libfibre under their licenses.
   - orig/stampede/      Stampede (github.com/ddn0/stampede; Nguyen & Pingali, ASPLOS 2017), with
                         - Galois 2.2.1 (Galois-2.2.1_STM/, Galois-2.2.1_HTM/), patched by Stampede
-                          and by us: University of Texas at Austin Research License
+                          and by us (thread binding, abort handling, spin-wait, HTM fallback;
+                          ae/stampede/galois-{stm,htm}.diff, README "Notes on the measurement
+                          setup"): University of Texas at Austin Research License
                           (Galois-2.2.1_*/COPYRIGHT);
                         - TinySTM 1.0.4 (tinySTM-1.0.4/): GNU-LICENSE.txt / MIT-LICENSE.txt / LICENSE.VELOX;
                         - STAMP 0.9.10 derivatives under benchmarks/ (BSD-style).

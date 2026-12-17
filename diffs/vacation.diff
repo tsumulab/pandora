@@ -1,6 +1,8 @@
-diff -ruN -X /tmp/exc master/stamp/vacation/client.c pandora-supplement/vacation/client.c
---- master/stamp/vacation/client.c	2014-11-29 12:36:52.000000000 +0900
-+++ pandora-supplement/vacation/client.c	2025-02-21 08:13:36.000000000 +0900
+# vacation: STAMP 0.9.10 (github.com/kozyraki/stamp, commit 9222e27) -> PANDORA.
+# Build files (Makefile*, *.mk) and input files are excluded; see diffs/README.md.
+diff -ruN -X exclude stamp-0.9.10/vacation/client.c pandora/vacation/client.c
+--- stamp-0.9.10/vacation/client.c
++++ pandora/vacation/client.c
 @@ -77,6 +77,10 @@
  #include "thread.h"
  #include "types.h"
@@ -418,9 +420,9 @@ diff -ruN -X /tmp/exc master/stamp/vacation/client.c pandora-supplement/vacation
 + *
 + * =============================================================================
 + */
-diff -ruN -X /tmp/exc master/stamp/vacation/customer.c pandora-supplement/vacation/customer.c
---- master/stamp/vacation/customer.c	2014-11-29 12:36:52.000000000 +0900
-+++ pandora-supplement/vacation/customer.c	2024-11-22 04:29:46.000000000 +0900
+diff -ruN -X exclude stamp-0.9.10/vacation/customer.c pandora/vacation/customer.c
+--- stamp-0.9.10/vacation/customer.c
++++ pandora/vacation/customer.c
 @@ -118,7 +118,7 @@
  {
      customer_t* customerPtr;
@@ -466,9 +468,9 @@ diff -ruN -X /tmp/exc master/stamp/vacation/customer.c pandora-supplement/vacati
  
      TMLIST_ITER_RESET(&it, reservationInfoListPtr);
      while (TMLIST_ITER_HASNEXT(&it, reservationInfoListPtr)) {
-diff -ruN -X /tmp/exc master/stamp/vacation/manager.c pandora-supplement/vacation/manager.c
---- master/stamp/vacation/manager.c	2014-11-29 12:36:52.000000000 +0900
-+++ pandora-supplement/vacation/manager.c	2024-11-22 04:29:46.000000000 +0900
+diff -ruN -X exclude stamp-0.9.10/vacation/manager.c pandora/vacation/manager.c
+--- stamp-0.9.10/vacation/manager.c
++++ pandora/vacation/manager.c
 @@ -122,7 +122,7 @@
  {
      manager_t* managerPtr;
@@ -478,9 +480,9 @@ diff -ruN -X /tmp/exc master/stamp/vacation/manager.c pandora-supplement/vacatio
      assert(managerPtr != NULL);
  
      managerPtr->carTablePtr = tableAlloc();
-diff -ruN -X /tmp/exc master/stamp/vacation/reservation.c pandora-supplement/vacation/reservation.c
---- master/stamp/vacation/reservation.c	2014-11-29 12:36:52.000000000 +0900
-+++ pandora-supplement/vacation/reservation.c	2024-11-22 04:29:47.000000000 +0900
+diff -ruN -X exclude stamp-0.9.10/vacation/reservation.c pandora/vacation/reservation.c
+--- stamp-0.9.10/vacation/reservation.c
++++ pandora/vacation/reservation.c
 @@ -212,7 +212,7 @@
  {
      reservation_t* reservationPtr;
@@ -490,9 +492,9 @@ diff -ruN -X /tmp/exc master/stamp/vacation/reservation.c pandora-supplement/vac
      if (reservationPtr != NULL) {
          reservationPtr->id = id;
          reservationPtr->numUsed = 0;
-diff -ruN -X /tmp/exc master/stamp/vacation/vacation.c pandora-supplement/vacation/vacation.c
---- master/stamp/vacation/vacation.c	2014-11-29 12:36:52.000000000 +0900
-+++ pandora-supplement/vacation/vacation.c	2024-11-22 04:29:47.000000000 +0900
+diff -ruN -X exclude stamp-0.9.10/vacation/vacation.c pandora/vacation/vacation.c
+--- stamp-0.9.10/vacation/vacation.c
++++ pandora/vacation/vacation.c
 @@ -106,6 +106,13 @@
  
  double global_params[256]; /* 256 = ascii limit */

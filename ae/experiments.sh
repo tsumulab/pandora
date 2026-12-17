@@ -1,7 +1,7 @@
 #!/bin/bash
 # Experiments backing the paper's claims (see README, "Step-by-step").
 #
-#   ae/experiments.sh <E1|E1-full|E2|E2-full|E3|E4|E5|all>   (E5: host only, root)
+#   ae/experiments.sh <E1|E1-full|E2|E2-full|E3|E4|E5|E6|E7|all>   (E5: host only, root)
 #
 # Core counts default to "1, half, all" of this machine (capped at 40, the
 # paper's maximum); override with  CORES="1 2 4 8 ... 40". Repetitions default
@@ -47,6 +47,15 @@ E3() {  # Table 4 (#Tx, |R|/|W|, Tx time, aborts STAMP -> PANDORA) and the abort
 E4() {  # Table 4, LOC ratio (fine/TM): deterministic, no measurement
   "$ROOT/scripts/run_all_cloc.sh"
 }
+E6() {  # Table 3: speedup at max cores at 1, 2, 4 and 8 fibers per core, TinySTM and fine lock
+  run -c "genome kmeans_high ssca2" -n 1 -s "stamp-seq"
+  run -c "genome kmeans_high ssca2" -n "$MAX" -s "\
+      pandora-tinystm-1fpc pandora-tinystm-2fpc pandora-tinystm pandora-tinystm-8fpc \
+      pandora-fine-lock pandora-fine-lock-2fpc pandora-fine-lock-4fpc pandora-fine-lock-8fpc"
+}
+E7() {  # Table 4, Seq. ratio: sequential STAMP time over sequential PANDORA time
+  run -n 1 -s "stamp-seq pandora-seq"
+}
 E5() {  # Sec. 6.2 profiling breakdowns (perf, on the host as root; see ae/profile.sh)
   [[ -f /.dockerenv ]] && { echo "E5 needs perf on the host; run it outside Docker (sudo ae/experiments.sh E5)"; exit 1; }
   "$AE_DIR/prepare_inputs.sh" >/dev/null
@@ -75,6 +84,8 @@ case "${1:-}" in
   E3) E3; finish ;;
   E4) E4 ;;
   E5) E5 ;;
-  all) E1_full; E2_full; E3; finish; E4 ;;
+  E6) E6; finish ;;
+  E7) E7; finish ;;
+  all) E1_full; E2_full; E3; E6; E7; finish; E4 ;;
   *) sed -n 2,11p "$0"; exit 1 ;;
 esac

@@ -134,8 +134,13 @@ DEFINES += -UUSE_BLOOM_FILTER
 # enabling this feature.
 ########################################################################
 
-# DEFINES += -DEPOCH_GC
-DEFINES += -UEPOCH_GC
+# Off by default, as in the paper's measurements; `make EPOCH_GC=1`
+# (ae/build_all.sh --epoch-gc) turns it on.
+ifeq ($(EPOCH_GC),1)
+  DEFINES += -DEPOCH_GC
+else
+  DEFINES += -UEPOCH_GC
+endif
 
 ########################################################################
 # Keep track of conflicts between transactions and notifies the

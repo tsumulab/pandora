@@ -1,6 +1,8 @@
-diff -ruN -X /tmp/exc_rt2 master/tinystm-1.0.5/Makefile pandora-supplement/tinySTM-1.0.5/Makefile
---- master/tinystm-1.0.5/Makefile	2014-07-23 08:23:50.000000000 +0900
-+++ pandora-supplement/tinySTM-1.0.5/Makefile	2026-07-28 09:08:09.696403000 +0900
+# TinySTM 1.0.5 (github.com/patrickmarlier/tinystm, tag v1.0.5) -> PANDORA's tinySTM-1.0.5.
+# Build configuration only; asf/, atomic_ops/, abi/, test/ and doc/ are excluded; see diffs/README.md.
+diff -ruN -X exclude-tinystm tinystm-1.0.5/Makefile tinySTM-1.0.5/Makefile
+--- tinystm-1.0.5/Makefile
++++ tinySTM-1.0.5/Makefile
 @@ -94,10 +94,10 @@
  # from disabling them.
  ########################################################################
@@ -16,7 +18,23 @@ diff -ruN -X /tmp/exc_rt2 master/tinystm-1.0.5/Makefile pandora-supplement/tinyS
  
  ########################################################################
  # Prevent duplicate entries in read/write sets when accessing the same
-@@ -205,8 +205,8 @@
+@@ -134,8 +134,13 @@
+ # enabling this feature.
+ ########################################################################
+ 
+-# DEFINES += -DEPOCH_GC
+-DEFINES += -UEPOCH_GC
++# Off by default, as in the paper's measurements; `make EPOCH_GC=1`
++# (ae/build_all.sh --epoch-gc) turns it on.
++ifeq ($(EPOCH_GC),1)
++  DEFINES += -DEPOCH_GC
++else
++  DEFINES += -UEPOCH_GC
++endif
+ 
+ ########################################################################
+ # Keep track of conflicts between transactions and notifies the
+@@ -205,8 +210,8 @@
  # TLS_GLIBC: use the space reserved for TM in the GLIBC
  ########################################################################
  
@@ -27,9 +45,9 @@ diff -ruN -X /tmp/exc_rt2 master/tinystm-1.0.5/Makefile pandora-supplement/tinyS
  # DEFINES += -DTLS_DARWIN
  # DEFINES += -DTLS_GLIBC
  
-diff -ruN -X /tmp/exc_rt2 master/tinystm-1.0.5/Makefile.common pandora-supplement/tinySTM-1.0.5/Makefile.common
---- master/tinystm-1.0.5/Makefile.common	2014-07-23 08:23:50.000000000 +0900
-+++ pandora-supplement/tinySTM-1.0.5/Makefile.common	2026-07-28 12:31:46.349534200 +0900
+diff -ruN -X exclude-tinystm tinystm-1.0.5/Makefile.common tinySTM-1.0.5/Makefile.common
+--- tinystm-1.0.5/Makefile.common
++++ tinySTM-1.0.5/Makefile.common
 @@ -34,9 +34,12 @@
  # Solaris default memory allocator is quite slow, better use mtmalloc
  # LDFLAGS += -lmtmalloc

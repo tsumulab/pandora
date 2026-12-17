@@ -24,7 +24,10 @@ If you use PANDORA, please cite the paper (see `CITATION.cff`).
 **Versions.** Releases of this repository are archived on Zenodo under
 [10.5281/zenodo.23908116](https://doi.org/10.5281/zenodo.23908116), which always resolves to
 the latest release. Version 1.0 ([10.5281/zenodo.23908117](https://doi.org/10.5281/zenodo.23908117))
-is the one evaluated in the paper's artifact evaluation. See `CHANGES.md` for what changed.
+is the one evaluated in the paper's artifact evaluation; it refers to the figures and tables
+of the submitted paper (Figs. S1-S12, Table S1). Version 1.2.0 accompanies the published
+paper: it follows its figure and table numbers and scripts all of Tables 3 and 4, and the
+paper's numbers hold for both versions. See `CHANGES.md` for what changed.
 
 **Stampede.** The Stampede baseline (Stampede, its bundled Galois 2.2.1 and TinySTM 1.0.4) may
 not be redistributed, so this repository ships only our patches to it.
@@ -36,7 +39,7 @@ patches; run it once before building (Quick start, step 1).
 | Hardware | x86-64 Linux; the paper uses 40 cores, >= 8 cores recommended; Intel TSX only for the HTM results |
 | Software | Docker (or Podman/Apptainer) on a native x86-64 Linux host, or Ubuntu 20.04-24.04 without containers. Not supported: Docker Desktop on macOS or Windows |
 | Disk | ~3 GB including the image |
-| Time | ~10 min to build and smoke-test; ~1.5 h for the key experiments on 40 cores; ~14 h for all |
+| Time | ~10 min to build and smoke-test; ~1.5 h for the key experiments on 40 cores; ~15 h for all |
 
 ---
 
@@ -150,6 +153,8 @@ CORES="1 2 4 8 12 16 20 24 28 32 36 40" REPS=5 ae/experiments.sh E1   # the pape
 | E3 | `ae/experiments.sh E3` | Table 4 (#Tx, \|R\|/\|W\|, Tx time, aborts); abort ratios of Sec. 6.2 | 25 min |
 | E4 | `ae/experiments.sh E4` | Table 4, LOC ratio (fine-lock/TM) | < 1 min |
 | E5 (optional) | `sudo ae/experiments.sh E5` on the host (not in Docker) | Sec. 6.2 profiling breakdowns (perf) | 1 min (6 profiles; after a build) |
+| E6 | `ae/experiments.sh E6` | Table 3 (1, 2, 4, 8 fibers/core; TinySTM and fine lock at the largest core count) | ~20 min |
+| E7 | `ae/experiments.sh E7` | Table 4, Seq. ratio (sequential STAMP / sequential PANDORA) | ~35 min after E1-full; ~1 h alone |
 
 **Where to look.**
 
@@ -172,6 +177,9 @@ CORES="1 2 4 8 12 16 20 24 28 32 36 40" REPS=5 ae/experiments.sh E1   # the pape
   cores x execution time for the fraction reported in Table 4. Switch gain = `speedup` of
   `pandora-tinystm` over `pandora-tinystm-noswitch` at 40 cores (E2-full).
 - E4 prints the LOC table; it is deterministic and must equal `data/loc.csv`.
+- `results/table3.csv` (E6) and `results/seq_ratio.csv` (E7): Table 3 and Table 4's Seq. ratio,
+  written by `ae/collect.py` and printed at the end of the experiment; compare with
+  `data/table3.csv` and the `seq_ratio` column of `data/table4.csv`.
 
 **Series names** (see `ae/common.sh`):
 
@@ -179,7 +187,8 @@ CORES="1 2 4 8 12 16 20 24 28 32 36 40" REPS=5 ae/experiments.sh E1   # the pape
 |---|---|
 | `pandora-<tm>` | PANDORA/TM, `<tm>` in tinystm, tl2, norec, swisstm, rtm; 4 fibers/core, switching on |
 | `pandora-<tm>-noswitch` | same, switching off (Fig. 11, Table 4) |
-| `pandora-tinystm-1fpc` | PANDORA/TM on TinySTM at 1 fiber/core (Table 3, Sec. 6.2) |
+| `pandora-<b>-<k>fpc` | build `<b>` (e.g. `tinystm`, `fine-lock`) at `<k>` fibers/core instead of its default (Table 3, E6); `pandora-tinystm-1fpc` is Sec. 6.2's "about 14x" |
+| `pandora-seq` | sequential PANDORA, one thread (Table 4, Seq. ratio, E7) |
 | `pandora-fine-lock`, `pandora-coarse-lock` | PANDORA lock versions, 1 fiber/core |
 | `pandora-tinystm[-noswitch]-stats` | instrumented TinySTM build (Table 4, Sec. 6.2 abort counts) |
 | `stamp-<tm>`, `stamp-seq` | STAMP/TM; sequential STAMP = speedup denominator |
@@ -219,7 +228,9 @@ its maximum.
 - **C3 -- Runtime-side switching pays off where contention is high and not where it is
   low (Sec. 6.2, Fig. 11, Tables 3-4).** kmeans_high on TinySTM at 40 cores: ~31x with switching,
   ~12x without, ~14x at one fiber per core. ssca2: the non-switch configuration is about
-  3.5% faster. *E2, E2-full, E3.*
+  3.5% faster. More fibers per core help TinySTM on kmeans_high (more than double from one to
+  four) and cost the fine-grained lock about two thirds of its speedup; on ssca2 TinySTM is
+  fastest at one fiber, and genome is nearly indifferent (Table 3). *E2, E2-full, E3, E6.*
 - **C4 -- PANDORA reports where its own redesign does not help (ssca2; Sec. 6.2, Fig. 5).**
   Aborts rise from 7,903 (STAMP) to 107,916 (PANDORA) as transaction boundaries grow; on the
   STMs PANDORA/TM approaches the fine-grained lock except on NOrec, TinySTM leading. *E1, E1-full, E3.*
@@ -241,6 +252,9 @@ its maximum.
   function itself) and `top-children.txt` (including its callees). All numbers above are
   "self" shares, except the switch on abort, which is `cfibre_yield` in `top-children.txt`
   (`cfibre_yield` is called only from TinySTM's abort path, `backends/tinystm/tm.h`).*
+- **C8 -- The redesign's sequential cost (Sec. 6.1, Table 4, Seq. ratio).** Sequential PANDORA
+  is within 3% of sequential STAMP on kmeans and labyrinth and 22.5x faster on intruder, whose
+  redesign changes what reassembly costs. *E7.*
 
 **Not covered.**
 
@@ -250,9 +264,6 @@ its maximum.
   `ae/build_all.sh --htm`, and `experiments.sh` includes the `rtm`/`stampede-htm` series
   automatically when `/proc/cpuinfo` reports `rtm`.
 - **Absolute speedups and abort counts** depend on the machine and on timing.
-- **Table 3 beyond the series above** (TinySTM at 2 and 8 fibers per core, at 1 fiber on genome
-  and ssca2; the fine-grained lock at 2, 4 and 8) and **Table 4's Seq. ratio** (sequential
-  PANDORA) have no series in `ae/common.sh` yet; `data/table4.csv` holds the paper's values.
 
 ---
 
@@ -261,12 +272,23 @@ its maximum.
 - **Machine setup.** For performance runs, disable Hyper-Threading and Turbo Boost if
   possible and leave the machine otherwise idle. PANDORA runs on libfibre (user-level
   threads): `<cores>` OS workers, each multiplexing 4 fibers (TM) or 1 fiber (locks). STAMP
-  and Stampede use one pthread per core (Table 2). As for the paper's measurements, no
-  thread-to-core binding is applied (`ENABLE_BIND` stays off in `common/env.mk`).
-- **Containers.** Running inside Docker is fine for the measurements. Stampede's Galois
-  runtime disables its hardware-topology thread mapping when `/dev/cpuset` is absent and
-  prints a warning while building. The paper's machine has no `/dev/cpuset` either, so the
-  paper's Stampede runs had the mapping disabled too: Docker and host runs match the paper here.
+  and Stampede use one pthread per core (Table 2). PANDORA and STAMP bind no thread to a core,
+  as in the paper's measurements (`ENABLE_BIND` stays off in `common/env.mk`); Stampede binds
+  its threads itself (next item).
+- **Stampede's thread binding.** Unlike PANDORA and STAMP, Stampede binds its threads to
+  CPUs, as in the paper's runs. Where `/dev/cpuset` exists, Galois maps threads with its
+  hardware-topology module (`HWTopoLinux.cpp`), which binds them. Where it does not, as on the
+  paper's machine and inside Docker, Stampede's build script turns that module off
+  (`-DUSE_HWTOPO=0`, with a warning while building) and Galois uses `HWTopoNone.cpp`
+  instead, which upstream does not bind at all; our patched `HWTopoNone.cpp`
+  (`ae/stampede/galois-{stm,htm}.diff`) binds thread i to CPU (i+1) mod P, where P is the
+  number of CPUs: with as many threads as CPUs, the last thread goes to CPU 0, and with fewer,
+  CPU 0 is left free.
+  The paper's Stampede runs used this binding, and Docker and host runs on a machine without
+  `/dev/cpuset` behave alike. The HTM build assumes 40 CPUs, the paper's machine
+  (`GALOIS_USE_INTEL` in `HWTopoNone.cpp`); on a machine with fewer, binding a thread to a
+  CPU that does not exist fails with a warning and that thread runs unbound.
+- **Containers.** Running inside Docker is fine for the measurements (see the binding above).
 - **TinySTM statistics.** As in the paper, all TinySTM builds keep TinySTM's built-in
   commit/abort counters (`TM_STATISTICS`, `TM_STATISTICS2`); they only increment
   per-transaction counters on commit/abort. Performance runs of PANDORA and STAMP do not set
@@ -325,8 +347,58 @@ its maximum.
   such a run FAILED; running the same command again repeats only the failed runs.
 - **Stampede's HTM fallback.** Stampede has no fallback path for Intel TSX; we added one
   based on Nakaike et al. (`orig/stampede/benchmarks/htm/`, Sec. 6.1).
+- **Other changes to Stampede's Galois.** Besides the binding and the HTM fallback, our
+  patches to Galois 2.2.1 (`ae/stampede/galois-{stm,htm}.diff`, applied by `fetch.sh`)
+  change how it runs transactions, as in the paper's runs:
+  - abort handling is enabled for any number of threads (`couldAbort` in `ParallelWork.h`
+    tests `activeThreads >= 1` instead of `> 1`), so one-thread runs take the same
+    transactional path as parallel ones; in the HTM build it is no longer switched off;
+  - in the STM build, the `pause` instruction in Galois's spin-wait loops (`asmPause`) and
+    the `cpuid` pipeline flush (`flushInstructionPipeline`) are compiled out
+    (`include/Galois/Runtime/ll/CompilerSpecific.h`);
+  - both builds use `-O2`, and the STM build has a `USE_SEQ` option, not used for the paper,
+    that runs the loops without transactions.
 - **Starting over.** `ae/clean.sh` removes all build products; `ae/clean.sh --dist` also
   removes results and generated inputs, returning the tree to its shipped state.
+
+---
+
+### Known issues
+
+- **Stampede/yada: abort storms and running out of memory.** Under Galois+TinySTM, a thread
+  that meets a conflict aborts at once and Galois retries the same element without waiting.
+  With Stampede's threads bound to CPUs (above), the threads can fall into step and keep
+  aborting one another: a run then has 10^7 to 10^9 aborts instead of the usual 10^5 to
+  10^6. Each abort also leaks memory, because Galois unwinds an aborted iteration with
+  `longjmp` and the destructors of yada's per-iteration lists and queues do not run. In a
+  storm the process grows by several GiB per second until it times out or the OOM killer
+  stops it; we have seen this at 16 and 32 threads on one- and two-socket machines,
+  including the paper's. A storm depends on timing, so running the same command again
+  usually succeeds (`ae/run.sh` repeats only the failed runs; `-t` sets the time limit per
+  run). Removing the binding, or adding a random wait before Galois's retry, avoids the
+  storms, but either changes the baseline the paper measured, so neither is applied.
+- **TinySTM: rare crash from reused memory.** PANDORA and STAMP build TinySTM without its
+  epoch-based memory reclamation (`EPOCH_GC`), as upstream does by default, so a block that a
+  transaction frees (`TM_FREE`) returns to the allocator as soon as that transaction
+  commits. A transaction that this commit has already doomed, but that has not yet noticed,
+  can still read the block outside the TM (`list.c` calls `listPtr->compare` directly); if
+  the block has meanwhile been reused, it jumps to a garbage address and crashes. We have
+  seen this on vacation_high with switching off: in about 8% of runs with 128 fibers on 16
+  CPUs, and on a two-socket machine at 32 cores; on the paper's machine with the paper's
+  settings it did not occur in about 550 runs. STAMP's TinySTM has the same setting.
+  `ae/build_all.sh --epoch-gc` builds both suites' TinySTM with `EPOCH_GC`, which defers
+  each free until no running transaction can still see the block; the paper's numbers were
+  not measured with it, and its effect on them has not been measured. SwissTM reclaims memory
+  by epochs, and PANDORA's TL2 and NOrec backends do not free transactionally, so they are not
+  affected.
+- **Machines with more than one socket.** The paper's machine has a single socket. On a
+  machine with two 16-core sockets, an evaluator found NOrec on kmeans peaking at 8 cores
+  rather than 16, did not see NOrec fall behind STAMP on genome, and saw the coarse-grained
+  lock on kmeans_low fall behind TinySTM beyond 24 cores; runs confined to one socket
+  reproduced the paper's NOrec curve on kmeans. To compare with the paper, keep the runs on
+  one socket, e.g. `numactl --cpunodebind=0 --membind=0 ae/run.sh ...`, and note that
+  Stampede binds its threads to CPUs itself (above) and so does not stay inside such a limit.
+- **Labyrinth on TL2** occasionally fails its own check with the small input (above).
 
 ---
 

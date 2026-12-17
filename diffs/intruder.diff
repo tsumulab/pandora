@@ -1,6 +1,8 @@
-diff -ruN -X /tmp/exc master/stamp/intruder/decoder.c pandora-supplement/intruder/decoder.c
---- master/stamp/intruder/decoder.c	2014-11-29 12:36:52.000000000 +0900
-+++ pandora-supplement/intruder/decoder.c	2025-04-07 10:41:35.000000000 +0900
+# intruder: STAMP 0.9.10 (github.com/kozyraki/stamp, commit 9222e27) -> PANDORA.
+# Build files (Makefile*, *.mk) and input files are excluded; see diffs/README.md.
+diff -ruN -X exclude stamp-0.9.10/intruder/decoder.c pandora/intruder/decoder.c
+--- stamp-0.9.10/intruder/decoder.c
++++ pandora/intruder/decoder.c
 @@ -72,8 +72,10 @@
  #include <stdlib.h>
  #include <string.h>
@@ -385,9 +387,9 @@ diff -ruN -X /tmp/exc master/stamp/intruder/decoder.c pandora-supplement/intrude
      } else {
          *decodedFlowIdPtr = -1;
          data = NULL;
-diff -ruN -X /tmp/exc master/stamp/intruder/decoder.h pandora-supplement/intruder/decoder.h
---- master/stamp/intruder/decoder.h	2014-11-29 12:36:52.000000000 +0900
-+++ pandora-supplement/intruder/decoder.h	2025-04-07 10:41:35.000000000 +0900
+diff -ruN -X exclude stamp-0.9.10/intruder/decoder.h pandora/intruder/decoder.h
+--- stamp-0.9.10/intruder/decoder.h
++++ pandora/intruder/decoder.h
 @@ -74,9 +74,14 @@
  
  #include "error.h"
@@ -433,9 +435,9 @@ diff -ruN -X /tmp/exc master/stamp/intruder/decoder.h pandora-supplement/intrude
  #define TMDECODER_GETCOMPLETE(d, f)     TMdecoder_getComplete(TM_ARG  d, f)
  
  
-diff -ruN -X /tmp/exc master/stamp/intruder/detector.c pandora-supplement/intruder/detector.c
---- master/stamp/intruder/detector.c	2014-11-29 12:36:52.000000000 +0900
-+++ pandora-supplement/intruder/detector.c	2024-11-22 04:29:37.000000000 +0900
+diff -ruN -X exclude stamp-0.9.10/intruder/detector.c pandora/intruder/detector.c
+--- stamp-0.9.10/intruder/detector.c
++++ pandora/intruder/detector.c
 @@ -94,11 +94,11 @@
  {
      detector_t* detectorPtr;
@@ -468,9 +470,9 @@ diff -ruN -X /tmp/exc master/stamp/intruder/detector.c pandora-supplement/intrud
  }
  
  
-diff -ruN -X /tmp/exc master/stamp/intruder/dictionary.c pandora-supplement/intruder/dictionary.c
---- master/stamp/intruder/dictionary.c	2014-11-29 12:36:52.000000000 +0900
-+++ pandora-supplement/intruder/dictionary.c	2024-11-22 04:29:38.000000000 +0900
+diff -ruN -X exclude stamp-0.9.10/intruder/dictionary.c pandora/intruder/dictionary.c
+--- stamp-0.9.10/intruder/dictionary.c
++++ pandora/intruder/dictionary.c
 @@ -163,7 +163,7 @@
  dictionary_t*
  dictionary_alloc ()
@@ -489,9 +491,9 @@ diff -ruN -X /tmp/exc master/stamp/intruder/dictionary.c pandora-supplement/intr
  
      if (dictionaryPtr) {
          long s;
-diff -ruN -X /tmp/exc master/stamp/intruder/intruder.c pandora-supplement/intruder/intruder.c
---- master/stamp/intruder/intruder.c	2014-11-29 12:36:52.000000000 +0900
-+++ pandora-supplement/intruder/intruder.c	2026-07-23 16:06:51.000000000 +0900
+diff -ruN -X exclude stamp-0.9.10/intruder/intruder.c pandora/intruder/intruder.c
+--- stamp-0.9.10/intruder/intruder.c
++++ pandora/intruder/intruder.c
 @@ -81,6 +81,19 @@
  #include "thread.h"
  #include "timer.h"
@@ -865,9 +867,9 @@ diff -ruN -X /tmp/exc master/stamp/intruder/intruder.c pandora-supplement/intrud
      TM_SHUTDOWN();
      P_MEMORY_SHUTDOWN();
  
-diff -ruN -X /tmp/exc master/stamp/intruder/stream.c pandora-supplement/intruder/stream.c
---- master/stamp/intruder/stream.c	2014-11-29 12:36:52.000000000 +0900
-+++ pandora-supplement/intruder/stream.c	2025-03-19 11:05:14.000000000 +0900
+diff -ruN -X exclude stamp-0.9.10/intruder/stream.c pandora/intruder/stream.c
+--- stamp-0.9.10/intruder/stream.c
++++ pandora/intruder/stream.c
 @@ -90,6 +90,9 @@
      vector_t* allocVectorPtr;
      queue_t* packetQueuePtr;
@@ -1061,9 +1063,9 @@ diff -ruN -X /tmp/exc master/stamp/intruder/stream.c pandora-supplement/intruder
  
  
  /* =============================================================================
-diff -ruN -X /tmp/exc master/stamp/intruder/stream.h pandora-supplement/intruder/stream.h
---- master/stamp/intruder/stream.h	2014-11-29 12:36:52.000000000 +0900
-+++ pandora-supplement/intruder/stream.h	2025-03-19 11:14:04.000000000 +0900
+diff -ruN -X exclude stamp-0.9.10/intruder/stream.h pandora/intruder/stream.h
+--- stamp-0.9.10/intruder/stream.h
++++ pandora/intruder/stream.h
 @@ -99,12 +99,22 @@
   * -- Returns number of attacks generated
   * =============================================================================

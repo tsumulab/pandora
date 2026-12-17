@@ -1,10 +1,14 @@
 #!/bin/bash
 # Build every binary used in the paper's evaluation.
 #
-#   ae/build_all.sh [--htm] [--only pandora|stamp|stampede]
+#   ae/build_all.sh [--htm] [--epoch-gc] [--only pandora|stamp|stampede]
 #
-#   --htm   also build the Intel TSX (RTM) variants. Compiling works on any
-#           x86-64 gcc; *running* them needs a CPU with TSX enabled.
+#   --htm       also build the Intel TSX (RTM) variants. Compiling works on any
+#               x86-64 gcc; *running* them needs a CPU with TSX enabled.
+#   --epoch-gc  build TinySTM (PANDORA's and STAMP's) with its epoch-based memory
+#               reclamation (EPOCH_GC), which the paper's measurements do not use;
+#               see README, "Known issues". Rebuild without it to return to the
+#               paper's configuration.
 #
 # Output:
 #   build/<series>/...                     PANDORA (this tree)
@@ -14,12 +18,13 @@
 set -euo pipefail
 source "$(dirname "$0")/common.sh"
 
-HTM=0; ONLY=""
+HTM=0; ONLY=""; GC=()
 while (( $# )); do
   case $1 in
     --htm) HTM=1 ;;
+    --epoch-gc) GC=(EPOCH_GC=1) ;;
     --only) ONLY=$2; shift ;;
-    -h|--help) sed -n 2,14p "$0"; exit 0 ;;
+    -h|--help) sed -n 2,18p "$0"; exit 0 ;;
     *) echo "unknown option $1"; exit 1 ;;
   esac; shift
 done
@@ -30,12 +35,12 @@ WL=(genome intruder kmeans labyrinth ssca2 vacation yada)
 ok()   { printf '  %-34s ok\n' "$1"; }
 fail() { printf '  %-34s FAILED (see %s)\n' "$1" "$2"; exit 1; }
 
-# runtime libraries: build_rt <tree> <dir> <logname>
+# runtime libraries: build_rt <tree> <dir> <logname> [MAKEVAR=VAL...]
 build_rt() {
-  local tree=$1 d=$2 n=$3
+  local tree=$1 d=$2 n=$3; shift 3
   mkdir -p "$tree/$d/lib" 2>/dev/null || true      # tinySTM expects lib/ to exist
-  ( cd "$tree/$d" && make clean && make ) >"$LOG/$n.log" 2>&1 || fail "$n" "$LOG/$n.log"
-  ok "$n"
+  ( cd "$tree/$d" && make clean && make "$@" ) >"$LOG/$n.log" 2>&1 || fail "$n" "$LOG/$n.log"
+  ok "$n${1:+ ($*)}"
 }
 
 # one PANDORA variant: pandora_variant <backend> <out_dir> [ENV=VAL...]
@@ -56,7 +61,7 @@ fi
 
 if WANT pandora; then
   echo "== PANDORA"
-  build_rt "$ROOT" tinySTM-1.0.5 pandora-rt-tinystm
+  build_rt "$ROOT" tinySTM-1.0.5 pandora-rt-tinystm "${GC[@]}"
   for r in tl2 norec swisstm; do build_rt "$ROOT" $r pandora-rt-$r; done
   ( cd "$ROOT/ULT/libfibre" && make lib ) >"$LOG/pandora-rt-libfibre.log" 2>&1 \
     || fail pandora-rt-libfibre "$LOG/pandora-rt-libfibre.log"; ok pandora-rt-libfibre
@@ -67,13 +72,14 @@ if WANT pandora; then
   done
   pandora_variant fine-lock   fine-lock
   pandora_variant coarse-lock coarse-lock
+  pandora_variant seq         seq                # sequential PANDORA (Table 4, Seq. ratio)
   pandora_variant tinystm tinystm-stats          AE_CFLAGS=-DTINYSTM_STATS
   pandora_variant tinystm tinystm-noswitch-stats AE_CFLAGS=-DTINYSTM_STATS NO_SWITCH=1
 fi
 
 if WANT stamp; then
   echo "== STAMP (orig/switch-stamp)"
-  build_rt "$STAMP_DIR" tinySTM-1.0.5 stamp-rt-tinystm
+  build_rt "$STAMP_DIR" tinySTM-1.0.5 stamp-rt-tinystm "${GC[@]}"
   for r in tl2 norec swisstm; do build_rt "$STAMP_DIR" $r stamp-rt-$r; done
   BES=(seq "${STMS[@]}"); (( HTM )) && BES+=(rtm)
   for be in "${BES[@]}"; do
