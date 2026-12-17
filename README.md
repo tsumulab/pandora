@@ -26,7 +26,7 @@ If you use PANDORA, please cite the paper (see `CITATION.cff`).
 the latest release. Version 1.0 ([10.5281/zenodo.23908117](https://doi.org/10.5281/zenodo.23908117))
 is the one evaluated in the paper's artifact evaluation; it refers to the figures and tables
 of the submitted paper (Figs. S1-S12, Table S1). Version 1.2.0 accompanies the published
-paper: it follows its figure and table numbers and reproduces all of its tables, and the
+paper: it follows its figure and table numbers and scripts all of Tables 3 and 4, and the
 paper's numbers hold for both versions. See `CHANGES.md` for what changed.
 
 **Stampede.** The Stampede baseline (Stampede, its bundled Galois 2.2.1 and TinySTM 1.0.4) may
